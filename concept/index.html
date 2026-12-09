@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вахтовые лагеря Джеруй</title>
+<meta name="claude:search" content="Концепция приложения для двух вахтовых лагерей рудника: автоматическое расселение по списку из Excel и запись в спортзал с телефона. Страница показывает живую шахматку комнат и кроватей, список тех, кому не хватило мест, макеты экранов вахтовика, инструктора и отдела кадров, архитектуру для локальной сети и состав прототипа.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  рабочий документ для жюри и заказчика: вывод сверху, дальше правила, экраны, план
+   IDEA   шахматка коменданта — доска комнат и кроватей, по которой селят людей в лагере
+   PICTURE живая шахматка: этажи, комнаты, кровати пополам (вахта А | Б), смена цветом, ремонт штрихом
+   COLOUR белый / графит; золото — дневная смена (Алтын), индиго — ночная, красный — нехватка
+   TYPE   Manrope 800 заголовки, Manrope 500 текст
+   LAYOUT шахматка во всю ширину под заголовком, справа сводка и «не хватило»; на телефоне — стопкой */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--ink:light-dark(#15181d,#eceef2);--mute:light-dark(#5b6270,#a3a9b5);--line:light-dark(#dde0e6,#2c313a);--panel:light-dark(#f4f5f7,#1b1e24);--day:#f2b51d;--dayt:light-dark(#fdf1cf,#3a2f10);--night:#3a4fc4;--nightt:light-dark(#e3e7fb,#1d2350);--red:#d33b2c;--redt:light-dark(#fde6e3,#3d1714);--rose:#c2417a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:18px;max-width:80ch}
+.mute{color:var(--mute)}
+small,.s{font-size:13px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;background:var(--panel);font-size:14px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;margin-top:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+button{font:inherit;cursor:pointer}
+.tab{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-left:auto}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.floor{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.fl{font-weight:800;font-size:20px;line-height:1.1}
+.fl small{display:block;font-weight:700;color:var(--rose);font-size:13px}
+.rooms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+@media(max-width:1100px) and (min-width:901px),(max-width:700px){.rooms{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.room{border:1.5px solid var(--line);border-radius:10px;padding:6px 7px 7px;background:var(--bg);text-align:left;color:var(--ink);min-height:44px}
+.room.Д{background:var(--dayt);border-color:var(--day)}
+.room.Н{background:var(--nightt);border-color:var(--night)}
+.room.rep{background:repeating-linear-gradient(135deg,var(--panel) 0 6px,var(--bg) 6px 12px);border-style:dashed}
+.room .rn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 4px;font-size:13px;font-weight:800}
+.bed{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:4px}
+.bed b{height:12px;border-radius:3px;background:var(--line)}
+.room.Д .bed b.on{background:var(--day)}
+.room.Н .bed b.on{background:var(--night)}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border-radius:14px;padding:16px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.num b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.num span{font-size:13px;color:var(--mute)}
+.num.bad b{color:var(--red)}
+.sl{list-style:none;margin:0;padding:0}
+.sl li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.sl li:first-child{border-top:0}
+.sl em{display:block;font-style:normal;color:var(--red);font-size:13px}
+.grp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.grp .h{color:var(--mute);font-size:13px}
+.grp .r{text-align:right}
+.red{color:var(--red);font-weight:800}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:700}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin-bottom:10px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 18px}
+.flow span{padding:8px 12px;border-radius:8px;background:var(--panel);font-weight:700;font-size:14px}
+.flow i{font-style:normal;color:var(--mute)}
+.dark{background:var(--panel)}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;margin-top:20px}
+.phone{border:10px solid #1d2026;border-radius:34px;background:var(--bg);overflow:hidden;max-width:320px;width:100%;justify-self:center;box-shadow:0 1px 0 var(--line)}
+.sb{display:flex;justify-content:space-between;font-size:12px;font-weight:700;padding:8px 18px 4px}
+.scr{padding:6px 16px 18px;min-height:540px}
+.scr h4{font-size:20px;margin:6px 0 10px;font-weight:800}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--dayt)}
+.pill.n{background:var(--nightt)}
+.big{border-radius:16px;padding:16px;background:var(--dayt);margin:10px 0}
+.big .k{font-size:44px;font-weight:800;line-height:1}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.row span:last-child{text-align:right;white-space:nowrap}
+.slot{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.slot .t{display:flex;justify-content:space-between;font-weight:800;gap:8px}
+.cap{height:6px;border-radius:3px;background:var(--line);margin:8px 0 6px;overflow:hidden}
+.cap i{display:block;height:100%;background:var(--ink)}
+.slot.full .cap i{background:var(--red)}
+.bk{width:100%;min-height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);font-weight:800;margin-top:4px}
+.bk.on{background:var(--day);color:#15181d}
+.bk.w{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.att{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.att label{flex:1}
+.att input{width:24px;height:24px;accent-color:var(--night)}
+.desk{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:18px}
+.desk .bar{background:var(--panel);padding:10px 16px;font-size:13px;font-weight:700;display:flex;gap:16px;flex-wrap:wrap}
+.desk .in{padding:16px}
+.err{background:var(--redt);border-radius:8px;padding:10px 12px;margin:6px 0;font-size:14px}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.arch div{border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.arch b{display:block;margin-bottom:4px}
+.yes li::marker{content:"＋ ";color:var(--night)}
+.no li::marker{content:"– ";color:var(--mute)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.arch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.legend{margin-left:0}.floor{grid-template-columns:minmax(0,1fr)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bed b{transition:background .3s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Вахтовые лагеря Джеруй: расселение и спортзал</h1>
+<p class="lead">Кадровик загружает Excel-список на вахту, система за секунды раскладывает людей по кроватям «Пионерского» (1800 м) и «Лагеря 2700» по шести правилам, а тех, кому места нет, выносит в отдельный список с причиной. Вахтовик видит свою кровать и записывается в спортзал с телефона; инструктор отмечает посещение. Всё работает на сервере в локальной сети лагеря, без интернета.</p>
+<p class="s mute">Ниже — живая шахматка: алгоритм прототипа только что расселил пример списка вахты Б (вымышленные люди). Нажмите на комнату, чтобы поставить или снять ремонт, — расселение пересчитается.</p>
+
+<div class="board">
+ <div>
+  <div class="tabs" id="camps"></div>
+  <div id="floors"></div>
+ </div>
+ <aside class="side">
+  <div class="card">
+   <div class="nums" id="nums"></div>
+  </div>
+  <div class="card">
+   <b>Не хватило мест</b>
+   <ul class="sl" id="short"></ul>
+  </div>
+  <div class="card">
+   <b>По группам, вахта Б</b>
+   <div class="grp" id="grp" style="margin-top:8px"></div>
+  </div>
+ </aside>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Разделы">
+<a href="#users">Пользователи</a><a href="#rules">Расселение</a><a href="#short-sec">Нехватка мест</a><a href="#gym">Спортзал</a><a href="#offline">Без интернета</a><a href="#proto">Прототип</a><a href="#questions">Вопросы</a>
+</nav>
+
+<section class="band" id="users"><div class="wrap">
+<h2>Пять ролей, у каждой свой экран</h2>
+<p>Вахтовику нужен только телефон и браузер, остальным — ноутбук или планшет коменданта. Вход для вахтовика — табельный номер и PIN, который выдают при заселении (без SMS, потому что нет интернета).</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Роль</th><th>Устройство</th><th>Что делает</th><th>Экраны</th></tr></thead>
+<tbody>
+<tr><td><b>Специалист ОК</b></td><td>ПК в офисе</td><td>Загружает список на вахту, исправляет ошибки в файле, получает список «не хватило мест»</td><td>Загрузка Excel · Проверка файла · Результат расселения</td></tr>
+<tr><td><b>Комендант лагеря</b></td><td>Ноутбук, планшет</td><td>Ведёт комнаты (ремонт, женский этаж), проверяет черновик расселения, решает по нехватке, отмечает заезд и выезд</td><td>Шахматка · Черновик и утверждение · Нехватка мест · Карточка комнаты · Журнал изменений</td></tr>
+<tr><td><b>Вахтовик</b></td><td>Свой телефон в Wi-Fi лагеря</td><td>Узнаёт комнату и кровать, записывается в секции, отменяет запись</td><td>Моё место · Спортзал и секции · Мои записи</td></tr>
+<tr><td><b>Инструктор</b></td><td>Телефон или планшет в зале</td><td>Ведёт расписание и лимиты, отмечает пришедших, пускает из листа ожидания</td><td>Расписание · Занятие: список и отметка · Статистика посещений</td></tr>
+<tr><td><b>Администратор</b></td><td>ПК</td><td>Справочники: лагеря, этажи, комнаты, кровати, секции, пользователи и роли</td><td>Справочники · Пользователи · Резервная копия</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band dark" id="rules"><div class="wrap">
+<h2>Расселение: правило не нарушается, его можно только обойти вручную с записью в журнал</h2>
+<div class="flow"><span>1 Загрузка Excel</span><i>→</i><span>2 Проверка файла</span><i>→</i><span>3 Черновик расселения</span><i>→</i><span>4 Комендант утверждает</span><i>→</i><span>5 Вахтовики видят места</span></div>
+<div class="two">
+<div>
+<h3>Как каждое правило заложено в систему</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Правило</th><th>Как проверяется</th></tr></thead>
+<tbody>
+<tr><td>Живёт в лагере, где работает</td><td>Колонка «Лагерь» в списке; кандидаты — только кровати этого лагеря</td></tr>
+<tr><td>Дневная и ночная — в разных комнатах</td><td>Комната получает смену первого жильца; пустая комната — ничья, пока в неё не заселят</td></tr>
+<tr><td>Два сменщика делят кровать</td><td>У кровати два места: вахта А и вахта Б. Сменщик ищется по колонке «Сменщик» или по совпадению должности, участка и смены</td></tr>
+<tr><td>Женщины — на этаже П3</td><td>У этажа признак «женский»; женщин селим только туда, мужчин — никогда</td></tr>
+<tr><td>Комнату на ремонте не занимать</td><td>Комендант ставит «ремонт» с датами; такие кровати исключаются, жильцы уходят на пересевку</td></tr>
+<tr><td>Нет мест — показать, кому не хватило</td><td>Человек без законной кровати попадает в список с причиной, а не на случайное место</td></tr>
+</tbody></table></div>
+<h3>Колонки Excel от ОК</h3>
+<p>Обязательные: табельный №, ФИО, пол, лагерь, смена (Д/Н), вахта (А/Б), дата заезда. Желательные: подразделение, должность, табельный № сменщика, телефон. Порядок колонок любой — система узнаёт их по заголовкам и предлагает сопоставить незнакомые.</p>
+</div>
+<div>
+<h3>Алгоритм, шаг за шагом</h3>
+<ol class="steps">
+<li><b>Проверка файла.</b> Пустые поля, повторы табельных, неизвестный лагерь, пол не М/Ж, смена не Д/Н — строки с ошибками не расселяются и показываются с номером строки.</li>
+<li><b>Очередь.</b> Сначала те, кто возвращается на своё место с прошлой вахты; потом те, чей сменщик уже живёт в лагере; затем остальные по подразделению и табельному. Порядок всегда одинаковый — повторный запуск даёт тот же результат.</li>
+<li><b>Законные кровати.</b> Для человека отбираются только места, где выполнены все правила: его лагерь, его этаж по полу, не ремонт, место его вахты свободно, смена комнаты совпадает или комната пустая.</li>
+<li><b>Лучшая из законных.</b> Баллы: своё прежнее место (+1000), кровать сменщика (+500), вторая половина занятой кровати (+50), комната уже его смены, чтобы не открывать новую (+20), коллеги по подразделению (+5).</li>
+<li><b>Нет законных — в список «не хватило»</b> с причиной: нет женского этажа, всё на ремонте, свободно только в комнатах другой смены или просто нет мест.</li>
+<li><b>Черновик.</b> Комендант видит шахматку, может переставить вручную; система не даст нарушить правило без отметки «исключение» и комментария.</li>
+</ol>
+</div>
+</div>
+
+<div class="desk" aria-label="Макет экрана загрузки для ОК">
+ <div class="bar"><span>Расселение · Вахта Б · заезд 10.12</span><span class="mute">Файл: vahta_B_10-12.xlsx</span></div>
+ <div class="in">
+  <div class="nums" id="importNums" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px"></div>
+  <h3>Строки с ошибками — не расселены, исправьте в файле или здесь</h3>
+  <div id="errs"></div>
+  <p class="s mute" style="margin-top:12px">Макет экрана для ОК. Цифры посчитаны алгоритмом на примере выше.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" id="short-sec"><div class="wrap">
+<h2>Если мест не хватает, никого не селим наугад</h2>
+<div class="two">
+<div>
+<p>Система не уплотняет, не ставит человека в чужую смену и не переводит в другой лагерь сама. Она показывает дефицит и даёт людям решить.</p>
+<ol class="steps">
+<li><b>Список «не хватило».</b> ФИО, табельный, лагерь, смена и причина. Видят ОК и комендант; выгружается в Excel.</li>
+<li><b>Дефицит по группам.</b> Сколько мест не хватает в разрезе лагерь × пол × смена — сразу понятно, сколько коек искать.</li>
+<li><b>Подсказки коменданту.</b> Какие комнаты на ремонте можно открыть и сколько мест это даст; есть ли пустая комната, которую можно отдать нужной смене.</li>
+<li><b>Ручное решение.</b> Комендант может поселить вне правил (например, временно в резервную комнату) — только с причиной; запись попадает в журнал и подсвечивается на шахматке.</li>
+<li><b>Повторный прогон.</b> После снятия ремонта или исправления файла расселение пересчитывается, уже утверждённые места не двигаются.</li>
+</ol>
+</div>
+<div class="card">
+<b>Пример из шахматки выше</b>
+<p class="s mute" style="margin-top:6px">В «Лагере 2700» ночная смена вахты Б больше, чем кроватей в ночных комнатах. Женщина, работающая на 2700, не может жить на П3 — она работает в другом лагере. Обе ситуации система не решает сама.</p>
+<ul class="sl" id="short2"></ul>
+</div>
+</div>
+</div></section>
+
+<section class="band dark" id="gym"><div class="wrap">
+<h2>Спортзал: запись с телефона, лимит держит сервер</h2>
+<div class="two">
+<div>
+<ol class="steps">
+<li><b>Расписание по смене.</b> Дневной смене сначала показываются вечерние занятия, ночной — дневные. Записаться можно только пока ты на вахте в этом лагере.</li>
+<li><b>Лимит мест.</b> Запись проходит одной транзакцией: проверка занятых мест и запись вместе, поэтому даже при одновременном нажатии двадцатью людьми мест не станет больше лимита.</li>
+<li><b>Лист ожидания.</b> Если мест нет — в очередь; при отмене первый в очереди получает место и уведомление в приложении.</li>
+<li><b>Отмена</b> — не позже чем за 1 час. Три неявки за вахту — запись закрывается до конца вахты (порог настраивается).</li>
+</ol>
+</div>
+<div>
+<ol class="steps" start="5">
+<li><b>Отметка инструктора.</b> Список записанных на занятие, галочка «пришёл»; можно отсканировать QR вахтовика с телефона или с бейджа.</li>
+<li><b>Без записи.</b> Если на занятии есть свободные места, инструктор добавляет пришедшего сам — лимит проверяется так же.</li>
+<li><b>Статистика.</b> Заполняемость секций и неявки по неделям — чтобы двигать расписание и лимиты.</li>
+</ol>
+</div>
+</div>
+
+<div class="phones">
+ <div class="phone" aria-label="Макет: вахтовик, моё место">
+  <div class="sb"><span>21:04</span><span>Wi-Fi лагеря</span></div>
+  <div class="scr">
+   <h4>Моё место</h4>
+   <span class="pill">Дневная смена · Вахта Б</span>
+   <div class="big"><div class="s">Пионерский, этаж П1</div><div class="k">П1-03 · кровать 2</div><div class="s" style="margin-top:6px">Делите кровать со сменщиком вахты А</div></div>
+   <div class="row"><span>Заезд</span><span>10 декабря</span></div>
+   <div class="row"><span>Выезд</span><span>24 декабря</span></div>
+   <div class="row"><span>Соседи по комнате</span><span>4 человека</span></div>
+   <div class="row"><span>Комендант</span><span>внутр. 214</span></div>
+   <h4 style="margin-top:18px">Мои записи</h4>
+   <div class="row"><span>Волейбол</span><span>сегодня 20:00</span></div>
+  </div>
+ </div>
+ <div class="phone" aria-label="Макет: вахтовик, запись в спортзал">
+  <div class="sb"><span>21:04</span><span>Wi-Fi лагеря</span></div>
+  <div class="scr">
+   <h4>Спортзал · Пионерский</h4>
+   <span class="pill">Сегодня, для дневной смены</span>
+   <div id="slots"></div>
+  </div>
+ </div>
+ <div class="phone" aria-label="Макет: инструктор, отметка посещения">
+  <div class="sb"><span>19:58</span><span>Wi-Fi лагеря</span></div>
+  <div class="scr">
+   <h4>Волейбол, 20:00</h4>
+   <span class="pill n" id="attSum"></span>
+   <div id="att" style="margin-top:8px"></div>
+   <button class="bk w" type="button" style="margin-top:12px">Сканировать QR</button>
+   <button class="bk w" type="button">Добавить без записи</button>
+  </div>
+ </div>
+</div>
+<p class="s mute" style="margin-top:12px">Макеты интерактивны: запись и отметки меняют счётчики. Имена и расписание — пример.</p>
+</div></section>
+
+<section class="band" id="offline"><div class="wrap">
+<h2>Работает в локальной сети, интернет не нужен</h2>
+<div class="arch">
+<div><b>Сервер в лагере</b>Мини-ПК или сервер в серверной рудника. Приложение и база PostgreSQL в Docker. Ежедневная копия базы на второй диск.</div>
+<div><b>Wi-Fi и проводная сеть</b>Точки доступа в общежитиях и спортзале. Адрес вида vahta.local; QR с адресом висит у коменданта.</div>
+<div><b>Телефоны и ПК</b>Веб-приложение (PWA): ставится на экран телефона из браузера, без магазинов приложений. Все шрифты и скрипты лежат на сервере.</div>
+</div>
+<p>Если между лагерями есть сеть — один сервер на оба лагеря. Если нет — по серверу в каждом, а список от ОК загружается в нужный лагерь; синхронизация — позже. Excel разбирается на сервере, файл никуда не уходит.</p>
+</div></section>
+
+<section class="band dark" id="proto"><div class="wrap">
+<h2>Что войдёт в прототип</h2>
+<div class="two">
+<div>
+<h3>Входит</h3>
+<ul class="yes">
+<li>Справочник: 2 лагеря, этажи, комнаты, кровати с двумя местами, признак женского этажа и ремонта</li>
+<li>Загрузка Excel, проверка, сопоставление колонок</li>
+<li>Автоматическое расселение по шести правилам с объяснением, почему именно эта кровать</li>
+<li>Шахматка коменданта, ремонт по клику, ручная пересадка с проверкой правил</li>
+<li>Список «не хватило» с причинами и выгрузкой в Excel</li>
+<li>Вахтовик: моё место, расписание, запись, отмена, лист ожидания</li>
+<li>Инструктор: список занятия и отметка посещения</li>
+<li>Вход по ролям, запуск на одном сервере в локальной сети</li>
+</ul>
+</div>
+<div>
+<h3>Не входит, позже</h3>
+<ul class="no">
+<li>Интеграция с 1С и кадровой системой (пока только Excel)</li>
+<li>SMS и push вне Wi-Fi лагеря</li>
+<li>Синхронизация двух серверов</li>
+<li>Турникеты, пропуска, столовая</li>
+<li>Кыргызский язык интерфейса</li>
+</ul>
+<h3>Что уже сделано в день 1</h3>
+<p>Алгоритм расселения работает на примере из 97 строк (2 ошибки в файле, 92 человека расселены, 3 — в списке «не хватило») и автоматически проверяет, что ни одно правило не нарушено. Он же рисует шахматку наверху страницы.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap">
+<h2>Что уточнить у заказчика</h2>
+<ol class="steps">
+<li>Женщины, работающие на «Лагере 2700»: есть ли там женский этаж, или их разрешено селить на П3 «Пионерского» (тогда правило 1 для них — исключение)?</li>
+<li>Есть ли у ОК колонка «сменщик», или сменщика определяем по должности и участку?</li>
+<li>Есть ли сеть между лагерями — один сервер или два?</li>
+<li>Сколько кроватей в комнатах и есть ли резервные комнаты на случай нехватки?</li>
+<li>Секции и лимиты по каждому лагерю, правила отмены и неявок.</li>
+</ol>
+</div></section>
+
+<footer class="band"><div class="wrap s mute">Концепция, день 1 · 9 декабря. Код алгоритма: concept/allocate.js, пример данных: concept/sample.js, проверка правил: node concept/check.js.</div></footer>
+
+<script src="allocate.js"></script>
+<script src="sample.js"></script>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let repair = Sample.DEFAULT_REPAIR.slice();
+let camp = 'P';
+let data = null;
+const campName = id => id === 'P' ? 'Пионерский' : 'Лагерь 2700';
+
+function run(){ data = Sample.build(repair); render(); }
+
+function render(){
+  const b = data.crewB, occ = b.occupancy, rs = b.roomShift;
+  const newSlots = new Set(b.placed.map(p => p.slot));
+  document.getElementById('camps').innerHTML = data.camps.map(c =>
+    `<button class="tab" type="button" data-camp="${c.id}" aria-pressed="${c.id===camp}">${esc(c.name)} · ${c.alt} м</button>`).join('') +
+    `<div class="legend"><span><i style="background:var(--day)"></i>дневная</span><span><i style="background:var(--night)"></i>ночная</span><span><i style="background:var(--line)"></i>свободно</span><span>кровать: А | Б</span></div>`;
+  const fls = data.floors.filter(f => f.camp === camp);
+  document.getElementById('floors').innerHTML = fls.map(f => {
+    const rooms = data.rooms.filter(r => r.floor === f.id);
+    return `<div class="floor"><div class="fl">${esc(f.id)}${f.female ? '<small>женский</small>' : ''}</div><div class="rooms">` +
+      rooms.map(r => {
+        const sh = r.repair ? 'rep' : (rs[r.id] || '');
+        let beds = '';
+        for (let n = 1; n <= r.beds; n++) {
+          const id = r.id + '-' + n;
+          const cell = cr => { const s = id + '/' + cr, p = occ[s]; return `<b class="${p ? 'on' : ''} ${newSlots.has(s) ? 'new' : ''}" title="${p ? esc(p.name) : 'свободно'}"></b>`; };
+          beds += `<div class="bed">${cell('А')}${cell('Б')}</div>`;
+        }
+        const tag = r.repair ? 'ремонт' : (rs[r.id] ? (rs[r.id] === 'Д' ? 'день' : 'ночь') : 'пусто');
+        return `<button class="room ${sh}" type="button" data-room="${r.id}" aria-label="Комната ${r.id}, ${tag}. Нажмите, чтобы ${r.repair ? 'снять' : 'поставить'} ремонт"><span class="rn"><span>${esc(r.id.split('-')[1])}</span><span class="mute">${tag}</span></span>${beds}</button>`;
+      }).join('') + '</div></div>';
+  }).join('');
+
+  const nums = [[data.listB.length,'в списке ОК'],[b.placed.length,'расселены'],[b.short.length,'не хватило',b.short.length>0]];
+  document.getElementById('nums').innerHTML = nums.map(([v,l,bad]) => `<div class="num ${bad?'bad':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  const shortHtml = b.short.length ? b.short.map(p => `<li><b>${esc(p.name)}</b> · таб. ${esc(p.tab)}<br><span class="mute">${esc(campName(p.camp))}, ${p.sex === 'Ж' ? 'жен.' : 'муж.'}, смена ${esc(p.shift)}</span><em>${esc(p.reason)}</em></li>`).join('') : '<li>Всем хватило мест.</li>';
+  document.getElementById('short').innerHTML = shortHtml;
+  document.getElementById('short2').innerHTML = shortHtml;
+  const g = b.summary.slice().sort((x,y)=> x.camp.localeCompare(y.camp) || x.sex.localeCompare(y.sex) || x.shift.localeCompare(y.shift));
+  document.getElementById('grp').innerHTML = '<span class="h">Группа</span><span class="h r">нужно</span><span class="h r">нет</span>' +
+    g.map(s => `<span>${s.camp==='P'?'Пионерский':'2700'}, ${s.sex==='Ж'?'жен.':'муж.'}, ${s.shift==='Д'?'день':'ночь'}</span><span class="r">${s.need}</span><span class="r ${s.short?'red':''}">${s.short||'—'}</span>`).join('');
+
+  document.getElementById('importNums').innerHTML = [[data.listB.length,'строк в файле'],[b.errors.length,'ошибок',true],[b.placed.length,'расселены'],[b.short.length,'не хватило',true]]
+    .map(([v,l,bad]) => `<div class="num ${bad&&v?'bad':''}"><b>${v}</b><span>${l}</span></div>`).join('');
+  document.getElementById('errs').innerHTML = b.errors.map(e => `<div class="err"><b>Строка ${e.row}</b> · ${esc(e.name)} (таб. ${esc(e.tab)}): ${esc(e.text)}</div>`).join('');
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-camp]');
+  if (t) { camp = t.dataset.camp; render(); return; }
+  const r = e.target.closest('[data-room]');
+  if (r) { const id = r.dataset.room; repair = repair.includes(id) ? repair.filter(x => x !== id) : repair.concat(id); run(); }
+});
+
+/* Спортзал */
+const slots = [
+  {id:1,name:'Тренажёрный зал',time:'19:00',lim:12,n:12,me:false,wait:2},
+  {id:2,name:'Волейбол',time:'20:00',lim:14,n:10,me:true,wait:0},
+  {id:3,name:'Бокс',time:'20:30',lim:8,n:6,me:false,wait:0},
+  {id:4,name:'Футбол в зале',time:'21:00',lim:12,n:7,me:false,wait:0}
+];
+function drawSlots(){
+  document.getElementById('slots').innerHTML = slots.map(s => {
+    const full = s.n >= s.lim && !s.me;
+    const btn = s.me ? `<button class="bk on" type="button" data-slot="${s.id}">Вы записаны · отменить</button>` :
+      full ? `<button class="bk w" type="button" data-slot="${s.id}">${s.wq ? 'Вы в очереди · выйти' : 'Мест нет · в очередь (' + s.wait + ')'}</button>` :
+      `<button class="bk" type="button" data-slot="${s.id}">Записаться</button>`;
+    return `<div class="slot ${s.n>=s.lim?'full':''}"><div class="t"><span>${s.name}</span><span>${s.time}</span></div><div class="cap"><i style="width:${Math.min(100,s.n/s.lim*100)}%"></i></div><div class="s mute">${s.n} из ${s.lim} мест</div>${btn}</div>`;
+  }).join('');
+}
+document.getElementById('slots').addEventListener('click', e => {
+  const btn = e.target.closest('[data-slot]'); if (!btn) return;
+  const s = slots.find(x => x.id == btn.dataset.slot);
+  if (s.me) { s.me = false; s.n--; }
+  else if (s.n < s.lim) { s.me = true; s.n++; }
+  else { s.wq = !s.wq; s.wait += s.wq ? 1 : -1; }
+  drawSlots();
+});
+drawSlots();
+
+const att = ['Иманалиев Бекзат','Осмонов Улан','Сыдыков Марат','Жумабеков Алмаз','Асанов Тимур','Калыков Эрлан','Токтогулов Нурлан','Мамытов Санжар','Орозбеков Канат','Вы (пример)'];
+const here = new Set([0,1,2,4,6]);
+function drawAtt(){
+  document.getElementById('attSum').textContent = `Записано ${att.length} из 14 · пришли ${here.size}`;
+  document.getElementById('att').innerHTML = att.map((n,i) => `<div class="att"><input type="checkbox" id="a${i}" data-a="${i}" ${here.has(i)?'checked':''}><label for="a${i}">${n}</label></div>`).join('');
+}
+document.getElementById('att').addEventListener('change', e => { const i = +e.target.dataset.a; e.target.checked ? here.add(i) : here.delete(i); drawAtt(); });
+drawAtt();
+
+run();
+}
+</script>
+</body>
+</html>

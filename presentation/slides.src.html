@@ -86,6 +86,30 @@ table.t td.r,table.t th.r{text-align:right}
 .fail h4{font-size:27px;font-weight:800;margin-bottom:10px}
 .fail p{font-size:21px;line-height:1.45;color:#cfcfcf;font-weight:500}
 .team{font-size:30px;font-weight:800;letter-spacing:.01em}
+.wa{display:grid;grid-template-columns:repeat(4,360px);gap:0;justify-content:space-between;margin-top:30px}
+.wph{width:360px;height:760px;border-radius:50px;background:#0d0d0d;border:3px solid #3a3a3a;padding:13px}
+.ws{width:100%;height:100%;border-radius:38px;background:#f6f4ef;color:#111;overflow:hidden;position:relative;font-family:Montserrat,sans-serif}
+.wsb{display:flex;justify-content:space-between;font-size:12px;font-weight:700;padding:14px 18px 8px}
+.whd{background:#111;color:#fff;padding:0 16px 14px;border-radius:0 0 26px 26px}
+.whd .wsb{padding:14px 2px 10px}
+.wchip{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;color:#FBB017;border:1px solid #FBB017;border-radius:99px;padding:3px 9px}
+.wic{width:34px;height:34px;border-radius:10px;background:#262626;display:flex;align-items:center;justify-content:center;font-size:14px}
+.wav{width:34px;height:34px;border-radius:50%;background:#FBB017;color:#111;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.wring{width:104px;height:104px;border-radius:50%;background:conic-gradient(#FBB017 0 60%,#2b2b2b 60% 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.wring>div{width:84px;height:84px;border-radius:50%;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wring b{font-size:28px;line-height:1}.wring span{font-size:10px;color:#aaa}
+.wbox{background:#1d1d1d;border:1px solid #333;border-radius:10px;padding:5px 9px;display:flex;flex-direction:column}
+.wbox span{font-size:9px;color:#999}.wbox b{font-size:12px}
+.wtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+.wt{border-radius:14px;color:#fff;font-size:12px;font-weight:800;padding:12px 10px;min-height:52px;display:flex;align-items:flex-end}
+.wit{background:#fff;border:1px solid #e2ded5;border-radius:12px;padding:8px 11px;margin-bottom:6px;display:flex;flex-direction:column}
+.wit b{font-size:13px}.wit span{font-size:11px;color:#666;font-weight:600}
+.wnav{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:20px;display:flex;justify-content:space-around;padding:8px 6px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.wnav span{font-size:11px;font-weight:700;color:#666;padding:7px 10px;border-radius:12px}
+.wnav span.on{background:#111;color:#FBB017}
+.wcard{background:#fff;border:1px solid #e2ded5;border-radius:14px;padding:4px 12px}
+.wr{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid #eee}.wr:last-child{border:0}
+.wr span{font-size:10px;color:#888;font-weight:600}.wr b{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -181,7 +205,8 @@ table.t td.r,table.t th.r{text-align:right}
     <li>Своё место: корпус, комната, кровать</li>
     <li>Даты вахты, телефон коменданта</li>
     <li>Расписание зала и запись</li>
-    <li>Свои записи и отмена</li>
+    <li>Пропуск с QR, карта лагеря</li>
+    <li>Связь с комендантом</li>
    </ul>
   </div>
   <div class="who">
@@ -326,45 +351,92 @@ table.t td.r,table.t th.r{text-align:right}
 </section>
 
 <!-- 8 -->
-<section class="slide">
- <div class="row" style="gap:70px;align-items:center">
-  <div style="flex:1">
-   <h2>Экраны работника и гостя</h2>
-   <ul class="l" style="margin-top:44px">
-    <li>Работник видит свою кровать, даты вахты и записи в зал</li>
-    <li>Место сохраняется в телефоне и открывается без Wi-Fi</li>
-    <li>Гость без входа читает условия, правила и расписание</li>
-    <li>Новый сотрудник ещё до заезда знает, куда едет и что взять</li>
-   </ul>
-  </div>
-  <div class="phone" style="flex:none">
-   <div class="scr">
-    <div class="sb"><span>21:04</span><span>Работник</span></div>
-    <div class="ap">
-     <h4>Моё место</h4>
-     <span class="tag n">Ночная смена, вахта Б</span>
-     <div class="big"><div class="s">Лагерь 2700, корпус Л2</div><div class="k">Комната 204<br>Кровать 1</div><div class="s" style="margin-top:8px">Кровать общая со сменщиком из вахты А</div></div>
-     <div class="ln"><span>Заезд</span><span>10 декабря</span></div>
-     <div class="ln"><span>Выезд</span><span>24 декабря</span></div>
-     <div class="ln"><span>Комендант</span><span>внутр. 214</span></div>
-     <div style="font-weight:800;margin:16px 0 4px;font-size:18px">Мои записи</div>
-     <div class="ln"><span>Бокс</span><span>завтра, 11:00</span></div>
+<section class="slide" style="padding-top:80px">
+ <h2>Приложение работника</h2>
+ <p class="lead" style="font-size:24px;margin-top:10px">Четыре вкладки: главная, карта лагеря, пропуск с QR-кодом и профиль.</p>
+ <div class="wa">
+  <!-- Главная -->
+  <div class="wph"><div class="ws">
+   <div class="whd">
+    <div class="wsb"><span>16:28</span><span>Wi-Fi лагеря</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+     <div><div style="font-size:13px;color:#bbb">Добрый день</div><div style="font-size:24px;font-weight:800;margin-top:2px">Улан</div><span class="wchip">На вахте</span></div>
+     <div style="display:flex;gap:8px"><span class="wic">🔔︎</span><span class="wav">УС</span></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;align-items:center">
+     <div class="wring"><div><b>9</b><span>из 15 дней</span></div></div>
+     <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+      <div class="wbox"><span>Лагерь, корпус</span><b>2700, Л2</b></div>
+      <div class="wbox"><span>Комната, кровать</span><b>204, кровать 1</b></div>
+      <div class="wbox"><span>Выезд</span><b>24 декабря</b></div>
+     </div>
     </div>
    </div>
-  </div>
-  <div class="phone" style="flex:none">
-   <div class="scr">
-    <div class="sb"><span>14:20</span><span>Гость</span></div>
-    <div class="ap">
-     <h4>Условия проживания</h4>
-     <div class="sl"><div class="t"><span>Корпуса</span></div><div class="small" style="margin-top:6px">П1 инженеры, П2 фабрика, П3 транспорт, П4 гости, Л1 и Л2 рудник</div></div>
-     <div class="sl"><div class="t"><span>Комнаты</span></div><div class="small" style="margin-top:6px">2 кровати, кровать общая со сменщиком</div></div>
-     <div class="sl"><div class="t"><span>Что взять с собой</span></div><div class="small" style="margin-top:6px">Тёплые вещи: лагерь на высоте 2700 м</div></div>
-     <div class="sl"><div class="t"><span>Спортзал</span></div><div class="small" style="margin-top:6px">Расписание секций, запись после заселения</div></div>
-     <span class="btn ghost">Войти как работник</span>
+   <div class="wtiles">
+    <div class="wt" style="background:#FBB017;color:#111">Связаться с комендантом</div>
+    <div class="wt" style="background:#1c1c1c">Спортзал</div>
+    <div class="wt" style="background:#1c1c1c">Заявка на ремонт</div>
+    <div class="wt" style="background:#1c1c1c">Правила лагеря</div>
+   </div>
+   <div style="padding:0 14px"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px;margin:4px 0 6px"><span>Сегодня</span><span style="color:#8a6a00;font-size:13px">Всё</span></div>
+    <div class="wit"><b>20:00–08:00</b><span>Ночная смена, горный участок</span></div>
+    <div class="wit"><b>11:00</b><span>Бокс, спортзал 2700</span></div>
+   </div>
+   <div class="wnav"><span class="on">Главная</span><span>Карта</span><span>QR</span><span>Профиль</span></div>
+  </div></div>
+  <!-- Карта -->
+  <div class="wph"><div class="ws" style="background:#f6f4ef">
+   <div class="wsb" style="color:#111;padding:14px 18px 4px"><span>16:27</span><span>Wi-Fi лагеря</span></div>
+   <div style="padding:4px 16px"><div style="font-size:24px;font-weight:800">Карта лагеря</div><div style="font-size:13px;color:#666;font-weight:600;margin-top:2px">Лагерь 2700</div></div>
+   <div style="margin:10px 12px;border-radius:14px;overflow:hidden;border:1px solid #ddd;height:300px;background:#fff"><img src="img/map.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+   <div style="padding:0 14px">
+    <div class="wit"><b>Л2</b><span>Ваш корпус, комната 204</span></div>
+    <div class="wit"><b>Спортзал</b><span>Рядом с корпусом Л1</span></div>
+    <div class="wit"><b>Комендант</b><span>Корпус Л1, 1-й этаж</span></div>
+   </div>
+   <div class="wnav"><span>Главная</span><span class="on">Карта</span><span>QR</span><span>Профиль</span></div>
+  </div></div>
+  <!-- QR -->
+  <div class="wph"><div class="ws" style="background:#0b0b0b;color:#fff">
+   <div class="wsb"><span>16:27</span><span>Wi-Fi лагеря</span></div>
+   <div style="text-align:center;font-size:20px;font-weight:800;margin-top:10px">Пропуск работника</div>
+   <div style="text-align:center;font-size:12px;color:#999;margin-top:4px">Яркость экрана на максимум</div>
+   <div style="margin:16px 14px;border-radius:20px;background:#1a1a1a;border:1px solid #333;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#FBB017;font-size:15px">Алтын Үй</b><span style="font-size:11px;font-weight:800;border:1px solid #555;border-radius:6px;padding:3px 8px">РАБОТНИК</span></div>
+    <div style="display:flex;gap:12px;margin-top:12px;align-items:center"><span class="wav" style="width:56px;height:56px;font-size:18px">УС</span><div><div style="font-size:18px;font-weight:800;line-height:1.15">Улан Сыдыков</div><div style="font-size:13px;color:#aaa;margin-top:3px">Таб. № 10584</div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;font-size:11px;color:#999">
+     <div>ЛАГЕРЬ<br><b style="color:#fff;font-size:13px">2700, Л2-204</b></div><div>ВАХТА ДО<br><b style="color:#fff;font-size:13px">24.12</b></div>
+    </div>
+    <div style="background:#fff;border-radius:14px;padding:14px;margin-top:14px;width:170px;height:170px;margin-left:auto;margin-right:auto"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" style="width:100%;height:100%;display:block"><g fill="#111"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="11" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="13" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="15" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="19" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="21" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="23" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="12" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="24" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="18" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="24" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="13" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="24" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="18" y="5" width="1" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="22" y="6" width="1" height="1"/><rect x="23" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="16" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="18" y="8" width="1" height="1"/><rect x="19" y="8" width="1" height="1"/><rect x="20" y="8" width="1" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="24" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="20" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="24" y="9" width="1" height="1"/><rect x="0" y="10" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="21" y="10" width="1" height="1"/><rect x="22" y="10" width="1" height="1"/><rect x="0" y="11" width="1" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="9" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="18" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="21" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="0" y="13" width="1" height="1"/><rect x="2" y="13" width="1" height="1"/><rect x="4" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="17" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="11" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="0" y="16" width="1" height="1"/><rect x="1" y="16" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="5" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="7" y="16" width="1" height="1"/><rect x="8" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="12" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="16" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="20" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="14" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="20" y="17" width="1" height="1"/><rect x="21" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="24" y="17" width="1" height="1"/><rect x="0" y="18" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="16" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="0" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="12" y="19" width="1" height="1"/><rect x="14" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="22" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="0" y="20" width="1" height="1"/><rect x="2" y="20" width="1" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="8" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="11" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="18" y="20" width="1" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="0" y="21" width="1" height="1"/><rect x="2" y="21" width="1" height="1"/><rect x="3" y="21" width="1" height="1"/><rect x="4" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="9" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="21" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="0" y="22" width="1" height="1"/><rect x="2" y="22" width="1" height="1"/><rect x="3" y="22" width="1" height="1"/><rect x="4" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="12" y="22" width="1" height="1"/><rect x="13" y="22" width="1" height="1"/><rect x="16" y="22" width="1" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="22" y="22" width="1" height="1"/><rect x="23" y="22" width="1" height="1"/><rect x="0" y="23" width="1" height="1"/><rect x="6" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="17" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="0" y="24" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="2" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="4" y="24" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="6" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="10" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="19" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/></g></svg></div>
+   </div>
+   <div style="text-align:center;font-size:13px;color:#aaa">Покажите код инструктору на входе в зал</div>
+   <div class="wnav"><span>Главная</span><span>Карта</span><span class="on">QR</span><span>Профиль</span></div>
+  </div></div>
+  <!-- Профиль -->
+  <div class="wph"><div class="ws" style="background:#f6f4ef">
+   <div class="whd" style="text-align:center;padding-bottom:18px">
+    <div class="wsb"><span>16:27</span><span>Wi-Fi лагеря</span></div>
+    <div style="text-align:left;font-size:20px;font-weight:800">Профиль</div>
+    <span class="wav" style="width:72px;height:72px;font-size:24px;margin:10px auto 0;display:flex">УС</span>
+    <div style="font-size:19px;font-weight:800;margin-top:8px">Улан Сыдыков</div>
+    <div style="font-size:13px;color:#bbb">Таб. № 10584</div>
+   </div>
+   <div style="padding:10px 14px 0">
+    <div style="font-weight:800;font-size:15px;margin-bottom:6px">Работа</div>
+    <div class="wcard">
+     <div class="wr"><span>Подразделение</span><b>Горный участок</b></div>
+     <div class="wr"><span>Должность</span><b>Машинист экскаватора</b></div>
+     <div class="wr"><span>Смена, вахта</span><b>Ночная, вахта Б</b></div>
+     <div class="wr"><span>Сменщик</span><b>Азамат Осмонов</b></div>
+    </div>
+    <div style="font-weight:800;font-size:15px;margin:10px 0 6px">Проживание</div>
+    <div class="wcard">
+     <div class="wr"><span>Место</span><b>2700, Л2, 204, кровать 1</b></div>
+     <div class="wr"><span>Вахта</span><b>10–24 декабря</b></div>
     </div>
    </div>
-  </div>
+   <div class="wnav"><span>Главная</span><span>Карта</span><span>QR</span><span class="on">Профиль</span></div>
+  </div></div>
  </div>
  <div class="pg">9</div>
 </section>
@@ -399,6 +471,7 @@ table.t td.r,table.t th.r{text-align:right}
     <li>Шахматка, ремонт, объяснение по каждой кровати</li>
     <li>Список тех, кому не хватило места, с выгрузкой</li>
     <li>Запись в зал с лимитом и отметка посещения</li>
+    <li>Приложение работника: главная, карта, пропуск с QR, профиль</li>
     <li>Работает на любом устройстве через браузер</li>
     <li>Запуск одной командой, без интернета</li>
    </ul>
@@ -406,7 +479,7 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="card" style="flex:1">
    <div style="font-size:26px;font-weight:800;margin-bottom:12px;color:#ddd">Возможности развития</div>
    <ul class="l">
-    <li>Отметка в спортзале по QR-коду: инструктор сканирует код работника за секунду</li>
+    <li>Сканер QR на входе в зал: отметка за секунду</li>
     <li>Автоматический обмен с кадровой системой компании</li>
     <li>Прогноз нехватки на следующие заезды</li>
     <li>Учёт продления вахт</li>

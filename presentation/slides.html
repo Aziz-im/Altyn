@@ -18,16 +18,16 @@ h2{font-size:60px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 .lead{font-size:30px;line-height:1.45;color:#d6d6d6;font-weight:500}
 .g{color:var(--gold)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px}
-.card.hl{border-color:var(--gold)}
+.card.hl{}
 .row{display:flex;gap:32px}
 .dot{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-1px;margin-right:12px}
 .d-g{background:var(--green)}.d-r{background:var(--red)}.d-y{background:var(--gold)}
 ul.l{list-style:none}
 ul.l li{font-size:26px;line-height:1.4;padding:10px 0 10px 32px;position:relative;font-weight:500;color:#e6e6e6}
-ul.l li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+ul.l li::before{content:"•";position:absolute;left:4px;top:8px;color:#9a9a9a;font-size:26px;line-height:1.4}
 .chip{display:inline-block;padding:12px 22px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:22px;font-weight:600;margin:0 10px 12px 0}
 .chip b{color:var(--gold);margin-right:8px}
-.cap{font-size:22px;color:var(--mute);font-weight:600;margin-bottom:18px}
+.cap{font-size:26px;color:#fff;font-weight:800;margin-bottom:14px}
 /* phone */
 .phone{width:400px;height:760px;border-radius:56px;background:#0d0d0d;border:3px solid #3a3a3a;padding:16px}
 .scr{width:100%;height:100%;border-radius:42px;background:#f6f4ef;color:#111;overflow:hidden;font-size:19px}
@@ -70,17 +70,17 @@ table.t td{padding:18px;border-top:1px solid var(--line);font-weight:600}
 table.t td.r,table.t th.r{text-align:right}
 .neg{color:var(--red);font-weight:800}.pos{color:var(--green);font-weight:800}
 .step{flex:1}
-.step .num{width:64px;height:64px;border-radius:50%;border:3px solid var(--gold);color:var(--gold);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.step .num{color:var(--gold);font-size:44px;font-weight:800;line-height:1;margin-bottom:14px}
 .step h3{font-size:32px;font-weight:800;margin-bottom:12px}
 .step p{font-size:23px;line-height:1.45;color:#cfcfcf;font-weight:500}
 .k3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .who{border-radius:24px;padding:40px;background:var(--card);border:1px solid var(--line)}
-.who.a{border-color:var(--gold)}
+.who.a{}
 .who h3{font-size:44px;font-weight:800;margin-bottom:6px}
 .who .how{font-size:20px;color:var(--gold);font-weight:700;margin-bottom:18px}
 .who .acc{font-size:22px;color:#cfcfcf;font-weight:600;margin-bottom:12px}
 .who ul.l li{font-size:23px;padding:7px 0 7px 28px}
-.who ul.l li::before{top:18px;width:11px;height:11px}
+.who ul.l li::before{top:6px;font-size:23px}
 .fail{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .fail .card{padding:28px 30px}
 .fail h4{font-size:27px;font-weight:800;margin-bottom:10px}
@@ -139,7 +139,7 @@ table.t td.r,table.t th.r{text-align:right}
 
 <!-- 2 -->
 <section class="slide">
- <h2>Главная проблема</h2>
+ <h2>Проблема</h2>
  <p style="font-size:44px;line-height:1.25;font-weight:700;margin-top:40px;max-width:1500px">Каждые 15 дней приезжает новая вахта, и комендант <span class="g">вручную</span> ищет сотням людей кровати по шести правилам.</p>
  <div class="row" style="margin-top:56px;gap:28px">
   <div class="card" style="flex:1"><div style="font-size:72px;font-weight:800;line-height:1" class="g">600</div><div style="font-size:22px;color:var(--mute);font-weight:600;margin-top:8px">кроватей в 300 комнатах по 2 кровати</div></div>
@@ -156,24 +156,24 @@ table.t td.r,table.t th.r{text-align:right}
 
 <!-- 2b -->
 <section class="slide">
- <h2>Наше решение</h2>
+ <h2>Что мы предлагаем</h2>
  <div class="row" style="margin-top:56px;gap:40px">
   <div class="card hl" style="flex:1.1">
-   <div class="cap g">Расселение</div>
-   <p class="lead" style="color:#fff;font-weight:600">Отдел кадров ведёт список вахты прямо в приложении или загружает файл любого формата. Система приводит данные к одному виду, нажимается «Расселить», и каждый получает статус:</p>
+   <div class="cap">Расселение</div>
+   <p class="lead" style="color:#fff;font-weight:600">Отдел кадров вносит список вахты в приложение, вручную или файлом. Нажимаем «Расселить», и у каждого человека появляется статус:</p>
    <div style="font-size:28px;font-weight:700;line-height:2;margin-top:18px">
-    <div><span class="dot d-g"></span>заселён, и видно почему здесь</div>
-    <div><span class="dot d-r"></span>не хватило места, с причиной</div>
-    <div><span class="dot d-y"></span>ошибка в данных, нужно проверить</div>
+    <div><span class="dot d-g"></span>заселён (видно, почему именно сюда)</div>
+    <div><span class="dot d-r"></span>не хватило места (с причиной)</div>
+    <div><span class="dot d-y"></span>ошибка в данных (надо проверить)</div>
    </div>
   </div>
   <div style="flex:1;display:flex;flex-direction:column;gap:28px">
    <div class="card">
-    <div class="cap g">Без Excel</div>
-    <p style="font-size:23px;line-height:1.5;color:#ddd;font-weight:500">Excel больше не нужен для работы. Данные хранятся в приложении. Принять и отдать их можно в любом формате: Excel, CSV, JSON. Даты, пол, смены и номера система сама приводит к правильному типу.</p>
+    <div class="cap">Без Excel</div>
+    <p style="font-size:23px;line-height:1.5;color:#ddd;font-weight:500">Работаем без Excel: все данные лежат в приложении. Файл можно загрузить и выгрузить (Excel, CSV, JSON), даты и номера приводятся к нужному виду автоматически.</p>
    </div>
    <div class="card">
-    <div class="cap g">Спортзал</div>
+    <div class="cap">Спортзал</div>
     <p style="font-size:23px;line-height:1.5;color:#ddd;font-weight:500">Запись с телефона или через инструктора, мест не больше лимита, инструктор отмечает посещение.</p>
    </div>
   </div>
@@ -183,7 +183,7 @@ table.t td.r,table.t th.r{text-align:right}
 
 <!-- 3 -->
 <section class="slide">
- <h2>Три входа в приложение</h2>
+ <h2>Кто пользуется приложением</h2>
  <div class="k3" style="margin-top:56px">
   <div class="who a">
    <h3>Админ</h3>
@@ -227,7 +227,7 @@ table.t td.r,table.t th.r{text-align:right}
 
 <!-- 4 -->
 <section class="slide">
- <h2>Как система выбирает место</h2>
+ <h2>Как работает расселение</h2>
  <div class="row" style="margin-top:64px;gap:56px">
   <div class="step"><div class="num">1</div><h3>Проверка данных</h3><p>Приводит даты, пол, смены и номера к правильному типу. Лишние пробелы и латинские буквы исправляет. Строки с ошибками откладывает на проверку.</p></div>
   <div class="step"><div class="num">2</div><h3>Подсчёт мест</h3><p>Сравнивает, сколько людей едет и сколько свободных кроватей в каждом корпусе для каждой смены. Нехватку видно сразу.</p></div>
@@ -244,7 +244,7 @@ table.t td.r,table.t th.r{text-align:right}
 
 <!-- 5 -->
 <section class="slide">
- <h2>Если мест не хватает</h2>
+ <h2>Когда мест не хватает</h2>
  <div class="row" style="margin-top:56px;gap:44px">
   <div class="card" style="flex:1.1">
    <table class="t">
@@ -257,7 +257,7 @@ table.t td.r,table.t th.r{text-align:right}
      <tr><td>2700, женщины</td><td class="r">1</td><td class="r">0</td><td class="r neg">−1</td></tr>
     </tbody>
    </table>
-   <p style="font-size:18px;color:var(--mute);margin-top:16px;font-weight:600">Пример на тестовых данных</p>
+   <p style="font-size:18px;color:var(--mute);margin-top:16px;font-weight:600">Цифры условные</p>
   </div>
   <div style="flex:1;display:flex;flex-direction:column;gap:22px">
    <div class="card" style="border-color:#5a1d18;background:#1a0b0a">
@@ -279,7 +279,7 @@ table.t td.r,table.t th.r{text-align:right}
 <section class="slide">
  <div class="row" style="gap:90px;align-items:flex-start">
   <div style="flex:1">
-   <h2>Запись в спортзал</h2>
+   <h2>Спортзал</h2>
    <div style="display:flex;align-items:baseline;gap:24px;margin:48px 0 36px">
     <span style="font-size:140px;font-weight:800;line-height:.9" class="g">14/14</span>
     <span style="font-size:27px;font-weight:600;color:#ddd;max-width:440px;line-height:1.35">Мест больше нет. Пятнадцатый попадёт в лист ожидания, даже если нажмёт одновременно с другим.</span>
@@ -353,7 +353,7 @@ table.t td.r,table.t th.r{text-align:right}
 <!-- 8 -->
 <section class="slide" style="padding-top:80px">
  <h2>Приложение работника</h2>
- <p class="lead" style="font-size:24px;margin-top:10px">Четыре вкладки: главная, карта лагеря, пропуск с QR-кодом и профиль.</p>
+ <p class="lead" style="font-size:24px;margin-top:10px">Внизу четыре вкладки: главная, карта, пропуск с QR и профиль.</p>
  <div class="wa">
   <!-- Главная -->
   <div class="wph"><div class="ws">
@@ -443,7 +443,7 @@ table.t td.r,table.t th.r{text-align:right}
 
 <!-- 9 -->
 <section class="slide">
- <h2>Если что-то пошло не так</h2>
+ <h2>Если что-то сломалось</h2>
  <div class="fail" style="margin-top:50px">
   <div class="card"><h4>Нет смартфона</h4><p>Место выдаётся на листке, список есть у коменданта. В зал записывает инструктор по табельному номеру.</p></div>
   <div class="card"><h4>Нет Wi-Fi</h4><p>Своё место открывается из памяти телефона. Вместо пустого экрана человек видит понятное сообщение.</p></div>
@@ -453,17 +453,17 @@ table.t td.r,table.t th.r{text-align:right}
   <div class="card"><h4>Перезапуск сервера</h4><p>Данные хранятся в базе. Копию каждую ночь делает система резервирования компании.</p></div>
  </div>
  <div class="card hl" style="margin-top:28px;padding:28px 36px">
-  <div style="font-size:24px;color:#ddd;font-weight:600;line-height:1.45"><span class="g" style="font-weight:800">Сервер.</span> Приложение ставится на сервер компании и обслуживает оба лагеря через внутреннюю сеть. Открывается в браузере на любом устройстве: Windows, macOS, Linux, Android, iPhone. Устанавливать ничего не нужно.</div>
+  <div style="font-size:24px;color:#ddd;font-weight:600;line-height:1.45">Приложение ставится на сервер компании и обслуживает оба лагеря через внутреннюю сеть. Открывается в браузере на любом устройстве: Windows, macOS, Linux, Android, iPhone. Устанавливать ничего не нужно.</div>
  </div>
  <div class="pg">10</div>
 </section>
 
 <!-- 10 -->
 <section class="slide">
- <h2>Что будет в прототипе</h2>
+ <h2>Прототип</h2>
  <div class="row" style="margin-top:56px;gap:44px">
   <div class="card hl" style="flex:1.3">
-   <div style="font-size:26px;font-weight:800;margin-bottom:12px" class="g">Ко второму дню</div>
+   <div style="font-size:26px;font-weight:800;margin-bottom:12px" class="g">Сделаем ко второму дню</div>
    <ul class="l">
     <li>Три входа: админ, работник, гость</li>
     <li>Список вахты в приложении, импорт и экспорт в любом формате</li>
@@ -477,7 +477,7 @@ table.t td.r,table.t th.r{text-align:right}
    </ul>
   </div>
   <div class="card" style="flex:1">
-   <div style="font-size:26px;font-weight:800;margin-bottom:12px;color:#ddd">Возможности развития</div>
+   <div style="font-size:26px;font-weight:800;margin-bottom:12px;color:#ddd">Что добавим потом</div>
    <ul class="l">
     <li>Сканер QR на входе в зал: отметка за секунду</li>
     <li>Автоматический обмен с кадровой системой компании</li>
@@ -494,8 +494,8 @@ table.t td.r,table.t th.r{text-align:right}
 <!-- 11 -->
 <section class="slide" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
  <div class="team" style="font-size:40px">Builder Alliance</div>
- <h2 style="margin-top:40px;font-size:96px">Спасибо</h2>
- <p class="lead" style="margin-top:30px">Готовы ответить на вопросы</p>
+ <h2 style="margin-top:40px;font-size:96px">Спасибо!</h2>
+ <p class="lead" style="margin-top:30px">Ваши вопросы</p>
 </section>
 
 <script>

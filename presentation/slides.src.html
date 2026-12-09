@@ -2,45 +2,42 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Алтын Үй — концепция</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Builder Alliance — Алтын Үй</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 @page{size:1920px 1080px;margin:0}
-:root{--bg:#000;--card:#121212;--card2:#1b1b1b;--line:#2b2b2b;--ink:#fff;--mute:#a3a3a3;--gold:#FBB017;--orange:#F07D00;--green:#3DDC84;--red:#FF4D3D;--night:#7C8CFF}
+:root{--card:#121212;--card2:#1b1b1b;--line:#2b2b2b;--mute:#a3a3a3;--gold:#FBB017;--green:#3DDC84;--red:#FF4D3D;--night:#7C8CFF}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000}
-body{font-family:Montserrat,Inter,"DejaVu Sans",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--bg);padding:96px 120px 120px;page-break-after:always;break-after:page}
+body{font-family:Montserrat,Inter,"DejaVu Sans",sans-serif;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:#000;padding:100px 120px;page-break-after:always;break-after:page}
 .slide:last-child{page-break-after:auto}
-.foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;align-items:center;justify-content:space-between;color:var(--mute);font-size:20px;font-weight:600}
-.foot img{height:44px}
-.foot .n{color:var(--gold);font-weight:800}
-h1{font-size:120px;line-height:1;font-weight:900;letter-spacing:-.03em}
-h2{font-size:68px;line-height:1.05;font-weight:800;letter-spacing:-.025em;max-width:1500px}
-h2 em{font-style:normal;color:var(--gold)}
-.kick{font-size:26px;font-weight:700;color:var(--gold);margin-bottom:22px}
-.lead{font-size:32px;line-height:1.4;color:#d9d9d9;font-weight:500}
+.pg{position:absolute;right:120px;bottom:48px;color:#555;font-size:20px;font-weight:600}
+h1{font-size:112px;line-height:1;font-weight:800;letter-spacing:-.03em}
+h2{font-size:60px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.lead{font-size:30px;line-height:1.45;color:#d6d6d6;font-weight:500}
 .g{color:var(--gold)}
-.sun{position:absolute}
-.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px}
+.card.hl{border-color:var(--gold)}
 .row{display:flex;gap:32px}
-.dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:-2px;margin-right:12px}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;vertical-align:-1px;margin-right:12px}
 .d-g{background:var(--green)}.d-r{background:var(--red)}.d-y{background:var(--gold)}
 ul.l{list-style:none}
-ul.l li{font-size:27px;line-height:1.35;padding:11px 0 11px 34px;position:relative;font-weight:500;color:#e6e6e6}
-ul.l li::before{content:"";position:absolute;left:0;top:24px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
-.chip{display:inline-block;padding:12px 22px;border-radius:99px;background:var(--card2);border:1px solid var(--line);font-size:22px;font-weight:600;margin:0 10px 12px 0}
+ul.l li{font-size:26px;line-height:1.4;padding:10px 0 10px 32px;position:relative;font-weight:500;color:#e6e6e6}
+ul.l li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.chip{display:inline-block;padding:12px 22px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:22px;font-weight:600;margin:0 10px 12px 0}
 .chip b{color:var(--gold);margin-right:8px}
+.cap{font-size:22px;color:var(--mute);font-weight:600;margin-bottom:18px}
 /* phone */
-.phone{width:400px;height:760px;border-radius:56px;background:#0d0d0d;border:3px solid #3a3a3a;padding:16px;box-shadow:0 30px 80px rgba(251,176,23,.12)}
+.phone{width:400px;height:760px;border-radius:56px;background:#0d0d0d;border:3px solid #3a3a3a;padding:16px}
 .scr{width:100%;height:100%;border-radius:42px;background:#f6f4ef;color:#111;overflow:hidden;font-size:19px}
 .sb{display:flex;justify-content:space-between;padding:18px 30px 8px;font-size:15px;font-weight:700}
 .ap{padding:10px 24px}
-.ap h4{font-size:28px;font-weight:800;margin:6px 0 12px;letter-spacing:-.01em}
+.ap h4{font-size:28px;font-weight:800;margin:6px 0 12px}
 .tag{display:inline-block;font-size:14px;font-weight:700;padding:6px 12px;border-radius:99px;background:#ffe9b3;color:#6b4a00}
 .tag.n{background:#e3e6ff;color:#2b347a}
 .big{background:#111;color:#fff;border-radius:22px;padding:20px;margin:14px 0}
-.big .k{font-size:34px;font-weight:900;color:var(--gold);line-height:1.05}
+.big .k{font-size:34px;font-weight:800;color:var(--gold);line-height:1.05}
 .big .s{font-size:15px;color:#bbb;font-weight:600}
 .ln{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #e2ded5;font-size:16px;font-weight:600}
 .ln span:last-child{color:#555}
@@ -54,16 +51,16 @@ ul.l li::before{content:"";position:absolute;left:0;top:24px;width:14px;height:1
 .btn.ghost{background:#efebe2;color:#111}
 .small{font-size:14px;color:#666;font-weight:600}
 /* desktop mock */
-.desk{background:#f6f4ef;color:#111;border-radius:22px;overflow:hidden;border:3px solid #333}
-.desk .top{background:#111;color:#fff;display:flex;align-items:center;gap:22px;padding:14px 24px;font-size:17px;font-weight:700}
-.desk .top img{height:28px}
+.desk{background:#f6f4ef;color:#111;border-radius:20px;overflow:hidden;border:3px solid #333}
+.desk .top{background:#111;color:#fff;display:flex;align-items:center;gap:26px;padding:14px 24px;font-size:17px;font-weight:700}
+.desk .top b{color:var(--gold);font-weight:800}
 .desk .top span.on{color:var(--gold)}
-.rooms{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.rooms{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
 .rm{border:2px solid #ddd;border-radius:12px;padding:8px 9px;background:#fff}
 .rm .h{display:flex;justify-content:space-between;font-size:13px;font-weight:800}
 .rm .h span:last-child{color:#777;font-weight:700}
-.bd{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:5px}
-.bd i{height:11px;border-radius:3px;background:#e4e0d6}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:6px}
+.bd i{height:13px;border-radius:3px;background:#e4e0d6}
 .rm.D{border-color:var(--gold);background:#fff6df}.rm.D .bd i.o{background:var(--gold)}
 .rm.N{border-color:var(--night);background:#eef0ff}.rm.N .bd i.o{background:var(--night)}
 .rm.R{background:repeating-linear-gradient(135deg,#eee 0 7px,#fff 7px 14px);border-style:dashed}
@@ -72,275 +69,256 @@ table.t th{font-size:19px;color:var(--mute);font-weight:700;text-align:left;padd
 table.t td{padding:18px;border-top:1px solid var(--line);font-weight:600}
 table.t td.r,table.t th.r{text-align:right}
 .neg{color:var(--red);font-weight:800}.pos{color:var(--green);font-weight:800}
-.step{flex:1;position:relative}
-.step .num{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:24px}
-.step h3{font-size:34px;font-weight:800;margin-bottom:12px}
-.step p{font-size:23px;line-height:1.4;color:#cfcfcf;font-weight:500}
-.arrow{position:absolute;top:30px;right:-26px;font-size:40px;color:var(--gold);font-weight:900}
+.step{flex:1}
+.step .num{width:64px;height:64px;border-radius:50%;border:3px solid var(--gold);color:var(--gold);font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.step h3{font-size:32px;font-weight:800;margin-bottom:12px}
+.step p{font-size:23px;line-height:1.45;color:#cfcfcf;font-weight:500}
 .k3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.who{border-radius:32px;padding:40px;background:var(--card);border:1px solid var(--line);position:relative}
-.who.a{background:linear-gradient(160deg,#2a1d00,#121212 55%);border-color:#5a4100}
-.who .ic{width:80px;height:80px;border-radius:24px;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
-.who h3{font-size:44px;font-weight:900;margin-bottom:6px}
+.who{border-radius:24px;padding:40px;background:var(--card);border:1px solid var(--line)}
+.who.a{border-color:var(--gold)}
+.who h3{font-size:44px;font-weight:800;margin-bottom:6px}
 .who .how{font-size:20px;color:var(--gold);font-weight:700;margin-bottom:18px}
 .who .acc{font-size:22px;color:#cfcfcf;font-weight:600;margin-bottom:12px}
-.who ul.l li{font-size:23px;padding:7px 0 7px 30px}
-.who ul.l li::before{top:18px;width:12px;height:12px}
+.who ul.l li{font-size:23px;padding:7px 0 7px 28px}
+.who ul.l li::before{top:18px;width:11px;height:11px}
 .fail{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .fail .card{padding:28px 30px}
 .fail h4{font-size:27px;font-weight:800;margin-bottom:10px}
-.fail p{font-size:21px;line-height:1.4;color:#cfcfcf;font-weight:500}
+.fail p{font-size:21px;line-height:1.45;color:#cfcfcf;font-weight:500}
+.team{font-size:30px;font-weight:800;letter-spacing:.01em}
 </style>
 </head>
 <body>
 
-<!-- 1. Титул -->
+<!-- 1 -->
 <section class="slide">
- <svg class="sun" style="right:-260px;top:40px" width="1160" height="1160" viewBox="0 0 200 200">
-  <defs>
-   <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC93C"/><stop offset="1" stop-color="#F07D00"/></linearGradient>
-   <clipPath id="sc"><circle cx="100" cy="100" r="92"/></clipPath>
-  </defs>
-  <circle cx="100" cy="100" r="92" fill="url(#sg)"/>
+ <svg style="position:absolute;right:-300px;top:120px" width="1100" height="1100" viewBox="0 0 200 200">
+  <clipPath id="sc"><circle cx="100" cy="100" r="92"/></clipPath>
+  <circle cx="100" cy="100" r="92" fill="#FBB017"/>
   <g clip-path="url(#sc)" fill="none" stroke="#000" stroke-linecap="round">
    <path d="M-10 104 C 30 84, 60 124, 100 104 S 170 84, 210 104" stroke-width="9"/>
    <path d="M-10 130 C 30 110, 60 150, 100 130 S 170 110, 210 130" stroke-width="10"/>
    <path d="M-10 156 C 30 136, 60 176, 100 156 S 170 136, 210 156" stroke-width="11"/>
-   <path d="M-10 182 C 30 162, 60 202, 100 182 S 170 162, 210 182" stroke-width="12"/>
   </g>
  </svg>
- <img src="data:image/png;base64,__LOGO__" style="height:120px;margin-left:-10px">
- <div style="margin-top:150px;max-width:1000px;position:relative">
-  <div class="kick">Концепция · День 1 · 9 декабря</div>
+ <div class="team">Builder Alliance</div>
+ <div style="margin-top:250px;max-width:1000px;position:relative">
   <h1>Алтын Үй</h1>
-  <p class="lead" style="margin-top:28px;font-size:40px;line-height:1.3;color:#fff;font-weight:700">Расселение и спортзал<br>вахтовых лагерей Джеруй</p>
-  <p class="lead" style="margin-top:28px">«Пионерский» 1800 м · «Лагерь 2700» · вахта 15/15</p>
+  <p style="margin-top:30px;font-size:42px;line-height:1.3;font-weight:700">Расселение и спортзал<br>для вахтовых лагерей Джеруй</p>
+  <p class="lead" style="margin-top:30px">«Пионерский» (1800 м) и «Лагерь 2700», вахта 15/15</p>
  </div>
- <div class="foot"><span>Кейс «Разработка продукта»</span><span></span></div>
+ <div style="position:absolute;left:120px;bottom:60px;color:var(--mute);font-size:22px;font-weight:600">Концепция, 9 декабря</div>
 </section>
 
-<!-- 2. Идея -->
+<!-- 2 -->
 <section class="slide">
- <div class="kick">Идея</div>
- <h2>Загрузили список — <em>все расселены по правилам</em> за секунды</h2>
- <div class="row" style="margin-top:64px;gap:40px">
+ <h2>Как сейчас и что мы предлагаем</h2>
+ <div class="row" style="margin-top:60px;gap:40px">
   <div class="card" style="flex:1">
-   <div style="font-size:24px;color:var(--mute);font-weight:700;margin-bottom:20px">Сейчас</div>
-   <div style="display:flex;gap:34px;margin-bottom:26px">
-    <div><div style="font-size:84px;font-weight:900;line-height:1" class="g">600</div><div style="font-size:21px;color:var(--mute);font-weight:600">кроватей</div></div>
-    <div><div style="font-size:84px;font-weight:900;line-height:1" class="g">6</div><div style="font-size:21px;color:var(--mute);font-weight:600">корпусов</div></div>
-    <div><div style="font-size:84px;font-weight:900;line-height:1" class="g">15</div><div style="font-size:21px;color:var(--mute);font-weight:600">дней до новой вахты</div></div>
+   <div class="cap">Сейчас</div>
+   <div style="display:flex;gap:44px;margin-bottom:26px">
+    <div><div style="font-size:80px;font-weight:800;line-height:1" class="g">600</div><div style="font-size:21px;color:var(--mute);font-weight:600">кроватей</div></div>
+    <div><div style="font-size:80px;font-weight:800;line-height:1" class="g">300</div><div style="font-size:21px;color:var(--mute);font-weight:600">комнат по 2 кровати</div></div>
+    <div><div style="font-size:80px;font-weight:800;line-height:1" class="g">6</div><div style="font-size:21px;color:var(--mute);font-weight:600">корпусов</div></div>
    </div>
    <ul class="l">
-    <li>Комендант вручную ищет каждому кровать по 6 правилам</li>
-    <li>Ошибки видны, только когда двое пришли на одну кровать</li>
-    <li>Кому не хватило места — выясняется в день заезда</li>
+    <li>Каждые 15 дней комендант вручную ищет кровати по шести правилам</li>
+    <li>Ошибку замечают, когда двое пришли на одну кровать</li>
+    <li>О нехватке мест узнают в день заезда</li>
    </ul>
   </div>
-  <div class="card" style="flex:1.15;background:linear-gradient(160deg,#2a1d00,#121212 60%);border-color:#5a4100">
-   <div style="font-size:24px;color:var(--gold);font-weight:700;margin-bottom:26px">С Алтын Үй</div>
-   <div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:800;margin-bottom:36px">
-    <span class="chip" style="margin:0;font-size:26px">Excel от ОК</span><span class="g">→</span>
-    <span class="chip" style="margin:0;font-size:26px;background:var(--gold);color:#000;border-color:var(--gold)">Расселить</span><span class="g">→</span>
-    <span style="font-size:26px">каждому — статус</span>
+  <div class="card hl" style="flex:1.1">
+   <div class="cap g">Наше решение</div>
+   <p class="lead" style="color:#fff;font-weight:600;font-size:30px">Отдел кадров загружает список на вахту и нажимает «Расселить». Система раскладывает людей по кроватям по правилам и каждому ставит статус:</p>
+   <div style="font-size:28px;font-weight:700;line-height:2;margin-top:18px">
+    <div><span class="dot d-g"></span>заселён, и видно почему здесь</div>
+    <div><span class="dot d-r"></span>не хватило места, с причиной</div>
+    <div><span class="dot d-y"></span>ошибка в данных, нужно проверить</div>
    </div>
-   <div style="font-size:30px;font-weight:700;line-height:2">
-    <div><span class="dot d-g"></span>Заселён — и видно, почему здесь</div>
-    <div><span class="dot d-r"></span>Не хватило места — с причиной</div>
-    <div><span class="dot d-y"></span>Проверить данные — система не гадает</div>
-   </div>
-   <p class="lead" style="margin-top:26px;font-size:26px">Плюс запись в спортзал без превышения лимита. Всё внутри сети компании, без интернета.</p>
+   <p class="lead" style="margin-top:18px;font-size:25px">Отдельно запись в спортзал с лимитом мест. Работает во внутренней сети, интернет не нужен.</p>
   </div>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">02</span></span></div>
+ <div class="pg">2</div>
 </section>
 
-<!-- 3. Три входа -->
+<!-- 3 -->
 <section class="slide">
- <div class="kick">Пользователи и экраны</div>
- <h2>Три входа — <em>три уровня доступа</em></h2>
+ <h2>Три входа в приложение</h2>
  <div class="k3" style="margin-top:56px">
   <div class="who a">
-   <div class="ic" style="background:var(--gold)"><svg width="44" height="44" viewBox="0 0 24 24" fill="#000"><path d="M12 2l8 3v6c0 5-3.5 9.4-8 11-4.5-1.6-8-6-8-11V5l8-3z"/></svg></div>
    <h3>Админ</h3>
-   <div class="how">Логин + пароль</div>
-   <div class="acc">Все права: отдел кадров, комендант, инструктор</div>
+   <div class="how">Логин и пароль</div>
+   <div class="acc">Отдел кадров, комендант, инструктор. Все права.</div>
    <ul class="l">
-    <li>Загрузка Excel и проверка строк</li>
+    <li>Загрузка списка и проверка строк</li>
     <li>Расселение, шахматка, ремонт</li>
-    <li>Список «не хватило», исключения</li>
+    <li>Список тех, кому не хватило места</li>
     <li>Секции, лимиты, отметка посещения</li>
-    <li>Журнал изменений, справочники</li>
+    <li>Журнал изменений и справочники</li>
    </ul>
   </div>
   <div class="who">
-   <div class="ic" style="background:#fff"><svg width="44" height="44" viewBox="0 0 24 24" fill="#000"><circle cx="12" cy="7" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg></div>
    <h3>Работник</h3>
-   <div class="how">Табельный № + PIN от коменданта</div>
-   <div class="acc">Смотрит своё и записывается</div>
+   <div class="how">Табельный номер и PIN</div>
+   <div class="acc">PIN выдаёт комендант при заселении.</div>
    <ul class="l">
-    <li>Моё место: корпус, комната, кровать</li>
-    <li>Даты вахты, контакты коменданта</li>
+    <li>Своё место: корпус, комната, кровать</li>
+    <li>Даты вахты, телефон коменданта</li>
     <li>Расписание зала и запись</li>
-    <li>Мои записи, отмена</li>
+    <li>Свои записи и отмена</li>
    </ul>
   </div>
   <div class="who">
-   <div class="ic" style="background:#2b2b2b;border:2px solid #555"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></div>
    <h3>Гость</h3>
    <div class="how">Без входа</div>
-   <div class="acc">Новичок, подрядчик, родные</div>
+   <div class="acc">Новые сотрудники, подрядчики.</div>
    <ul class="l">
     <li>Условия проживания и правила</li>
     <li>Корпуса и что взять с собой</li>
-    <li>Расписание зала — без записи</li>
+    <li>Расписание зала, без записи</li>
     <li>Контакты коменданта</li>
    </ul>
   </div>
  </div>
- <p class="lead" style="margin-top:34px;font-size:25px">Нет смартфона — место на листке, запись в зал через инструктора. Каждый видит только своё.</p>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">03</span></span></div>
+ <p class="lead" style="margin-top:34px;font-size:25px">Если у работника нет смартфона, место ему выдают на листке, а в зал записывает инструктор. Каждый работник видит только свои данные.</p>
+ <div class="pg">3</div>
 </section>
 
-<!-- 4. Как выбирается место -->
+<!-- 4 -->
 <section class="slide">
- <div class="kick">Расселение</div>
- <h2>Сначала считаем, <em>потом селим</em></h2>
- <div class="row" style="margin-top:70px;gap:60px">
-  <div class="step"><div class="num">1</div><h3>Проверка файла</h3><p>Колонки — по названию. Пробелы, латинская «H», «день» → «Д» исправляются. Непонятные строки — <span class="g">на проверку</span>, не селим.</p><div class="arrow">→</div></div>
-  <div class="step"><div class="num">2</div><h3>Баланс мест</h3><p>Едет / кроватей по группам: лагерь × корпус × пол × смена. Нехватка видна до расселения.</p><div class="arrow">→</div></div>
-  <div class="step"><div class="num">3</div><h3>Очередь</h3><p>Свои кровати → приоритет ОК → по дате заезда, при равенстве — жребий. Алфавит и порядок строк не влияют.</p><div class="arrow">→</div></div>
-  <div class="step"><div class="num">4</div><h3>Выбор кровати</h3><p>Только кровати по всем правилам. Из них лучшая: своя прошлая → кровать сменщика → комната своей смены.</p></div>
+ <h2>Как система выбирает место</h2>
+ <div class="row" style="margin-top:64px;gap:56px">
+  <div class="step"><div class="num">1</div><h3>Проверка файла</h3><p>Колонки находит по названию. Лишние пробелы и латинские буквы исправляет. Строки с ошибками откладывает на проверку.</p></div>
+  <div class="step"><div class="num">2</div><h3>Подсчёт мест</h3><p>Сравнивает, сколько людей едет и сколько свободных кроватей в каждом корпусе для каждой смены. Нехватку видно сразу.</p></div>
+  <div class="step"><div class="num">3</div><h3>Очередь</h3><p>Первыми идут те, кто возвращается на свою кровать, потом приоритетные от отдела кадров, потом остальные по дате заезда.</p></div>
+  <div class="step"><div class="num">4</div><h3>Выбор кровати</h3><p>Остаются только кровати, где соблюдены все правила. Из них: своя прошлая, кровать сменщика, комната своей смены.</p></div>
  </div>
- <div style="margin-top:70px">
-  <div style="font-size:22px;color:var(--mute);font-weight:700;margin-bottom:16px">Правила — строгие не нарушаются никогда</div>
-  <span class="chip"><b>1</b>Лагерь, где работает</span><span class="chip"><b>2</b>День и ночь — разные комнаты</span><span class="chip"><b>3</b>Сменщики — одна кровать</span><span class="chip"><b>4</b>Женщины — П3, 2-й этаж</span><span class="chip"><b>5</b>Ремонт не занимаем</span><span class="chip"><b>6</b>Нет мест — не наугад</span><span class="chip"><b>7</b>Корпус по подразделению</span>
+ <div class="card" style="margin-top:56px;padding:30px 36px">
+  <div class="cap" style="margin-bottom:14px">Правила</div>
+  <span class="chip"><b>1</b>Живёт в лагере, где работает</span><span class="chip"><b>2</b>Дневная и ночная смены в разных комнатах</span><span class="chip"><b>3</b>Сменщики делят кровать</span><span class="chip"><b>4</b>Женщины на 2-м этаже П3</span><span class="chip"><b>5</b>Комнату на ремонте не занимаем</span><span class="chip"><b>6</b>Нет места: показываем, а не селим наугад</span><span class="chip"><b>7</b>Корпус по подразделению</span>
+  <p style="font-size:22px;color:#cfcfcf;font-weight:500;margin-top:8px">В комнате 2 кровати. На них живут 4 человека из двух вахт, все из одной смены.</p>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">04</span></span></div>
+ <div class="pg">4</div>
 </section>
 
-<!-- 5. Нехватка -->
+<!-- 5 -->
 <section class="slide">
- <div class="kick">Если мест не хватает</div>
- <h2>Никого не селим наугад — <em>показываем, кому и почему</em></h2>
+ <h2>Если мест не хватает</h2>
  <div class="row" style="margin-top:56px;gap:44px">
   <div class="card" style="flex:1.1">
    <table class="t">
     <thead><tr><th>Группа</th><th class="r">Едет</th><th class="r">Кроватей</th><th class="r">Итог</th></tr></thead>
     <tbody>
-     <tr><td>2700 · Л1 · день</td><td class="r">131</td><td class="r">125</td><td class="r neg">−6</td></tr>
-     <tr><td>2700 · Л2 · ночь</td><td class="r">118</td><td class="r">125</td><td class="r pos">+7</td></tr>
-     <tr><td>П2 · фабрика</td><td class="r">128</td><td class="r">136</td><td class="r pos">+8</td></tr>
-     <tr><td>П3 · 2 этаж · жен.</td><td class="r">18</td><td class="r">20</td><td class="r pos">+2</td></tr>
-     <tr><td>2700 · женщины</td><td class="r">1</td><td class="r">0</td><td class="r neg">−1</td></tr>
+     <tr><td>2700, Л1, дневная</td><td class="r">131</td><td class="r">125</td><td class="r neg">−6</td></tr>
+     <tr><td>2700, Л2, ночная</td><td class="r">118</td><td class="r">125</td><td class="r pos">+7</td></tr>
+     <tr><td>П2, фабрика</td><td class="r">128</td><td class="r">140</td><td class="r pos">+12</td></tr>
+     <tr><td>П3, 2-й этаж, женщины</td><td class="r">18</td><td class="r">20</td><td class="r pos">+2</td></tr>
+     <tr><td>2700, женщины</td><td class="r">1</td><td class="r">0</td><td class="r neg">−1</td></tr>
     </tbody>
    </table>
-   <p style="font-size:18px;color:var(--mute);margin-top:16px;font-weight:600">Пример расчёта на тестовых данных</p>
+   <p style="font-size:18px;color:var(--mute);margin-top:16px;font-weight:600">Пример на тестовых данных</p>
   </div>
   <div style="flex:1;display:flex;flex-direction:column;gap:22px">
    <div class="card" style="border-color:#5a1d18;background:#1a0b0a">
-    <div style="font-size:28px;font-weight:800"><span class="dot d-r"></span>Асанов Тимур · таб. 10572</div>
+    <div style="font-size:27px;font-weight:800"><span class="dot d-r"></span>Асанов Тимур, таб. 10572</div>
     <div style="font-size:22px;color:#ffb3ab;font-weight:600;margin-top:8px">Нет свободных кроватей в Л1 для дневной смены</div>
-    <div style="margin-top:18px;font-size:22px;font-weight:700" class="g">Подсказка: снять ремонт с Л1-103 → +4 места</div>
+    <div style="margin-top:16px;font-size:22px;font-weight:700" class="g">Подсказка: снять ремонт с комнаты Л1-103, это +2 места</div>
    </div>
    <div class="card">
-    <div style="font-size:26px;font-weight:800;margin-bottom:8px">Правила спорят — решает человек</div>
-    <div style="font-size:22px;color:#cfcfcf;line-height:1.45;font-weight:500">Женщина работает на 2700, а женский этаж только в П3. Система не селит её сама: статус «не хватило», причина и решение за комендантом. Любое исключение — с комментарием в журнале.</div>
+    <div style="font-size:26px;font-weight:800;margin-bottom:8px">Когда правила противоречат друг другу</div>
+    <div style="font-size:22px;color:#cfcfcf;line-height:1.5;font-weight:500">Женщина работает на 2700, а женский этаж есть только в П3. Система её не селит, а передаёт решение коменданту. Любое исключение он записывает с комментарием.</div>
    </div>
    <div class="card" style="padding:26px 36px"><div style="font-size:22px;font-weight:700">Список выгружается в Excel для отдела кадров</div></div>
   </div>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">05</span></span></div>
+ <div class="pg">5</div>
 </section>
 
-<!-- 6. Спортзал -->
+<!-- 6 -->
 <section class="slide">
  <div class="row" style="gap:90px;align-items:flex-start">
   <div style="flex:1">
-   <div class="kick">Спортзал</div>
-   <h2>Лимит <em>не превышается</em> никогда</h2>
-   <div style="display:flex;align-items:baseline;gap:22px;margin:52px 0 40px">
-    <span style="font-size:150px;font-weight:900;line-height:.9" class="g">14/14</span>
-    <span style="font-size:28px;font-weight:700;color:#ddd;max-width:420px;line-height:1.3">пятнадцатый встанет в лист ожидания, даже если нажмёт одновременно</span>
+   <h2>Запись в спортзал</h2>
+   <div style="display:flex;align-items:baseline;gap:24px;margin:48px 0 36px">
+    <span style="font-size:140px;font-weight:800;line-height:.9" class="g">14/14</span>
+    <span style="font-size:27px;font-weight:600;color:#ddd;max-width:440px;line-height:1.35">Мест больше нет. Пятнадцатый попадёт в лист ожидания, даже если нажмёт одновременно с другим.</span>
    </div>
    <ul class="l">
     <li>Записаться может только тот, кто сейчас на вахте в этом лагере</li>
-    <li>Проверка места и запись — одна операция в базе</li>
-    <li>С телефона или у инструктора — одна общая база</li>
-    <li>Отмена за 1 час, место — первому в очереди</li>
-    <li>Не пришёл через 10 минут — место отдаём ожидающим</li>
-    <li>3 неявки за вахту — запись закрыта до следующей</li>
+    <li>Проверка места и запись проходят одной операцией в базе</li>
+    <li>Запись с телефона и через инструктора идёт в одну базу</li>
+    <li>Отменить можно за час до начала, место получает следующий</li>
+    <li>Кто опоздал больше чем на 10 минут, теряет место</li>
+    <li>После трёх неявок запись закрыта до конца вахты</li>
    </ul>
   </div>
   <div class="phone" style="flex:none;margin-top:10px">
    <div class="scr">
     <div class="sb"><span>19:42</span><span>Wi-Fi лагеря</span></div>
     <div class="ap">
-     <h4>Спортзал · 2700</h4>
-     <span class="tag">Сегодня · для дневной смены</span>
-     <div class="sl"><div class="t"><span>Тренажёрный зал</span><span>19:00</span></div><div class="bar"><i style="width:83%"></i></div><div class="small">10 из 12 мест</div><span class="btn gold">Вы записаны · отменить</span></div>
-     <div class="sl full"><div class="t"><span>Волейбол</span><span>20:00</span></div><div class="bar"><i style="width:100%"></i></div><div class="small">14 из 14 мест</div><span class="btn ghost">Мест нет · в очередь (2)</span></div>
+     <h4>Спортзал, 2700</h4>
+     <span class="tag">Сегодня, дневная смена</span>
+     <div class="sl"><div class="t"><span>Тренажёрный зал</span><span>19:00</span></div><div class="bar"><i style="width:83%"></i></div><div class="small">10 из 12 мест</div><span class="btn gold">Вы записаны. Отменить</span></div>
+     <div class="sl full"><div class="t"><span>Волейбол</span><span>20:00</span></div><div class="bar"><i style="width:100%"></i></div><div class="small">14 из 14 мест</div><span class="btn ghost">Встать в очередь (2)</span></div>
      <div class="sl"><div class="t"><span>Бокс</span><span>20:30</span></div><div class="bar"><i style="width:62%"></i></div><div class="small">5 из 8 мест</div><span class="btn">Записаться</span></div>
     </div>
    </div>
   </div>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">06</span></span></div>
+ <div class="pg">6</div>
 </section>
 
-<!-- 7. Макеты админа -->
+<!-- 7 -->
 <section class="slide">
- <div class="kick">Макеты · Админ</div>
- <h2>Шахматка: <em>весь лагерь на одном экране</em></h2>
+ <h2>Экран администратора</h2>
  <div class="desk" style="margin-top:44px">
-  <div class="top"><img src="data:image/png;base64,__LOGO__"><span>Загрузка</span><span class="on">Шахматка</span><span>Не хватило (7)</span><span>Спортзал</span><span>Журнал</span><span style="margin-left:auto;color:#aaa">Админ</span></div>
+  <div class="top"><b>Алтын Үй</b><span>Загрузка</span><span class="on">Шахматка</span><span>Не хватило мест (7)</span><span>Спортзал</span><span>Журнал</span><span style="margin-left:auto;color:#aaa">Админ</span></div>
   <div style="display:grid;grid-template-columns:1fr 400px;gap:26px;padding:24px">
    <div>
     <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center">
      <span style="padding:9px 18px;border-radius:10px;background:#efebe2;font-weight:800;font-size:16px">Пионерский</span>
      <span style="padding:9px 18px;border-radius:10px;background:#111;color:#fff;font-weight:800;font-size:16px">Лагерь 2700</span>
-     <span style="margin-left:auto;font-size:14px;font-weight:700;color:#666"><span class="dot" style="background:var(--gold);width:14px;height:14px"></span>день <span class="dot" style="background:var(--night);width:14px;height:14px;margin-left:10px"></span>ночь · кровать: вахта А | Б</span>
+     <span style="margin-left:auto;font-size:14px;font-weight:700;color:#666"><span class="dot" style="background:var(--gold);width:14px;height:14px"></span>дневная <span class="dot" style="background:var(--night);width:14px;height:14px;margin-left:10px"></span>ночная. Кровать: вахта А и Б</span>
     </div>
-    <div style="font-weight:900;font-size:20px;margin:6px 0 10px">Л1 · рудник, дневная</div>
+    <div style="font-weight:800;font-size:20px;margin:6px 0 10px">Л1, рудник, дневная смена</div>
     <div class="rooms" id="r1"></div>
-    <div style="font-weight:900;font-size:20px;margin:18px 0 10px">Л2 · рудник, ночная</div>
+    <div style="font-weight:800;font-size:20px;margin:18px 0 10px">Л2, рудник, ночная смена</div>
     <div class="rooms" id="r2"></div>
    </div>
    <div style="display:flex;flex-direction:column;gap:14px">
     <div style="background:#fff;border-radius:16px;padding:18px;border:1px solid #e2ded5">
      <div style="display:flex;justify-content:space-between;text-align:center">
-      <div><div style="font-size:36px;font-weight:900">250</div><div class="small">в списке</div></div>
-      <div><div style="font-size:36px;font-weight:900">243</div><div class="small">заселены</div></div>
-      <div><div style="font-size:36px;font-weight:900;color:var(--red)">7</div><div class="small">не хватило</div></div>
+      <div><div style="font-size:36px;font-weight:800">250</div><div class="small">в списке</div></div>
+      <div><div style="font-size:36px;font-weight:800">243</div><div class="small">заселены</div></div>
+      <div><div style="font-size:36px;font-weight:800;color:var(--red)">7</div><div class="small">не хватило</div></div>
      </div>
     </div>
     <div style="background:#111;color:#fff;border-radius:16px;padding:18px">
-     <div style="font-size:15px;color:var(--gold);font-weight:800">Кровать Л2-204 · 1</div>
+     <div style="font-size:15px;color:var(--gold);font-weight:800">Комната Л2-204, кровать 1</div>
      <div style="font-size:19px;font-weight:800;margin-top:6px">Улан Сыдыков</div>
-     <div style="font-size:15px;color:#ccc;font-weight:600;margin-top:6px;line-height:1.4">Почему здесь: кровать сменщика (Азамат Осмонов, вахта А). Ночная комната, соседи с Горного участка: 2.</div>
+     <div style="font-size:15px;color:#ccc;font-weight:600;margin-top:6px;line-height:1.45">Почему здесь: это кровать его сменщика Азамата Осмонова из вахты А. Комната ночной смены.</div>
     </div>
     <div style="background:#fff;border-radius:16px;padding:18px;border:1px solid #e2ded5">
-     <div style="font-weight:800;font-size:17px;margin-bottom:8px">Комната Л1-103 · ремонт</div>
-     <div class="small" style="line-height:1.45">Снять ремонт → +4 места.<br>Предпросмотр: переедут 0, нехватка 7 → 3</div>
-     <span class="btn gold" style="font-size:15px">Применить</span>
+     <div style="font-weight:800;font-size:17px;margin-bottom:8px">Комната Л1-103 на ремонте</div>
+     <div class="small" style="line-height:1.5">Если снять ремонт, появятся 2 места.<br>Не хватит уже не 7, а 5 человекам.</div>
+     <span class="btn gold" style="font-size:15px">Снять ремонт</span>
     </div>
    </div>
   </div>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">07</span></span></div>
+ <div class="pg">7</div>
 </section>
 
-<!-- 8. Макеты работника и гостя -->
+<!-- 8 -->
 <section class="slide">
  <div class="row" style="gap:70px;align-items:center">
   <div style="flex:1">
-   <div class="kick">Макеты · Работник и гость</div>
-   <h2>Своё место — <em>в кармане</em></h2>
+   <h2>Экраны работника и гостя</h2>
    <ul class="l" style="margin-top:44px">
-    <li>Работник видит кровать, даты вахты и свои записи</li>
-    <li>Место сохраняется в телефоне и видно даже без Wi-Fi</li>
+    <li>Работник видит свою кровать, даты вахты и записи в зал</li>
+    <li>Место сохраняется в телефоне и открывается без Wi-Fi</li>
     <li>Гость без входа читает условия, правила и расписание</li>
-    <li>Новичок знает, куда едет и что взять, ещё до заезда</li>
+    <li>Новый сотрудник ещё до заезда знает, куда едет и что взять</li>
    </ul>
   </div>
   <div class="phone" style="flex:none">
@@ -348,14 +326,13 @@ table.t td.r,table.t th.r{text-align:right}
     <div class="sb"><span>21:04</span><span>Работник</span></div>
     <div class="ap">
      <h4>Моё место</h4>
-     <span class="tag n">Ночная смена · вахта Б</span>
-     <div class="big"><div class="s">Лагерь 2700 · корпус Л2</div><div class="k">Л2-204 · кр. 1</div><div class="s" style="margin-top:8px">Делите кровать со сменщиком</div></div>
+     <span class="tag n">Ночная смена, вахта Б</span>
+     <div class="big"><div class="s">Лагерь 2700, корпус Л2</div><div class="k">Комната 204<br>Кровать 1</div><div class="s" style="margin-top:8px">Кровать общая со сменщиком из вахты А</div></div>
      <div class="ln"><span>Заезд</span><span>10 декабря</span></div>
      <div class="ln"><span>Выезд</span><span>24 декабря</span></div>
      <div class="ln"><span>Комендант</span><span>внутр. 214</span></div>
      <div style="font-weight:800;margin:16px 0 4px;font-size:18px">Мои записи</div>
-     <div class="ln"><span>Бокс</span><span>завтра 11:00</span></div>
-     <span class="btn">Записаться в зал</span>
+     <div class="ln"><span>Бокс</span><span>завтра, 11:00</span></div>
     </div>
    </div>
   </div>
@@ -364,107 +341,86 @@ table.t td.r,table.t th.r{text-align:right}
     <div class="sb"><span>14:20</span><span>Гость</span></div>
     <div class="ap">
      <h4>Условия проживания</h4>
-     <span class="tag">Без входа</span>
-     <div class="sl"><div class="t"><span>Корпуса</span></div><div class="small" style="margin-top:6px">П1 инженеры · П2 фабрика · П3 транспорт · П4 гости · Л1/Л2 рудник</div></div>
-     <div class="sl"><div class="t"><span>Правила лагеря</span></div><div class="small" style="margin-top:6px">Тишина для ночной смены, заселение у коменданта, пропуск</div></div>
-     <div class="sl"><div class="t"><span>Что взять с собой</span></div><div class="small" style="margin-top:6px">Тёплые вещи: лагерь на 2700 м</div></div>
-     <div class="sl"><div class="t"><span>Спортзал</span></div><div class="small" style="margin-top:6px">Расписание секций — запись после заселения</div></div>
+     <div class="sl"><div class="t"><span>Корпуса</span></div><div class="small" style="margin-top:6px">П1 инженеры, П2 фабрика, П3 транспорт, П4 гости, Л1 и Л2 рудник</div></div>
+     <div class="sl"><div class="t"><span>Комнаты</span></div><div class="small" style="margin-top:6px">2 кровати, кровать общая со сменщиком</div></div>
+     <div class="sl"><div class="t"><span>Что взять с собой</span></div><div class="small" style="margin-top:6px">Тёплые вещи: лагерь на высоте 2700 м</div></div>
+     <div class="sl"><div class="t"><span>Спортзал</span></div><div class="small" style="margin-top:6px">Расписание секций, запись после заселения</div></div>
      <span class="btn ghost">Войти как работник</span>
     </div>
    </div>
   </div>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">08</span></span></div>
+ <div class="pg">8</div>
 </section>
 
-<!-- 9. Надёжность -->
+<!-- 9 -->
 <section class="slide">
- <div class="kick">Надёжность</div>
- <h2>Не ломается, <em>даже когда ломается всё вокруг</em></h2>
+ <h2>Если что-то пошло не так</h2>
  <div class="fail" style="margin-top:50px">
-  <div class="card"><h4>Нет смартфона</h4><p>Место — на листке и у коменданта. В зал — через инструктора по табельному.</p></div>
-  <div class="card"><h4>Нет Wi-Fi</h4><p>Своё место видно в сохранённой странице. Понятное сообщение вместо белого экрана.</p></div>
-  <div class="card"><h4>Сеть лагеря упала</h4><p>Инструктор пускает по распечатанному списку не больше лимита, отметки вносит потом.</p></div>
-  <div class="card"><h4>Кривой Excel</h4><p>Ошибочные строки — на проверку, остальные расселяются. Программа не падает.</p></div>
-  <div class="card"><h4>Двойное нажатие</h4><p>Одна запись. Двое на последнее место — получает один.</p></div>
-  <div class="card"><h4>Сервер перезапустили</h4><p>Данные в базе на месте, ночная копия — в системе резервирования компании.</p></div>
+  <div class="card"><h4>Нет смартфона</h4><p>Место выдаётся на листке, список есть у коменданта. В зал записывает инструктор по табельному номеру.</p></div>
+  <div class="card"><h4>Нет Wi-Fi</h4><p>Своё место открывается из памяти телефона. Вместо пустого экрана человек видит понятное сообщение.</p></div>
+  <div class="card"><h4>Не работает сеть лагеря</h4><p>Инструктор пускает по распечатанному списку не больше лимита и вносит отметки позже.</p></div>
+  <div class="card"><h4>Ошибки в Excel</h4><p>Строки с ошибками уходят на проверку, остальные расселяются. Программа не падает.</p></div>
+  <div class="card"><h4>Двойное нажатие</h4><p>Создаётся одна запись. Если двое жмут на последнее место, его получает один.</p></div>
+  <div class="card"><h4>Перезапуск сервера</h4><p>Данные хранятся в базе. Копию каждую ночь делает система резервирования компании.</p></div>
  </div>
- <div class="card" style="margin-top:28px;display:flex;align-items:center;gap:30px;padding:30px 40px;background:linear-gradient(90deg,#2a1d00,#121212 70%);border-color:#5a4100">
-  <div style="font-size:30px;font-weight:900" class="g">Сервер компании</div>
-  <div style="font-size:24px;color:#ddd;font-weight:600">Один сервер на оба лагеря через внутреннюю сеть. Интернет не нужен. Телефоны — в браузере, без установки.</div>
+ <div class="card hl" style="margin-top:28px;padding:28px 36px">
+  <div style="font-size:24px;color:#ddd;font-weight:600;line-height:1.45"><span class="g" style="font-weight:800">Сервер.</span> Приложение ставится на сервер компании и обслуживает оба лагеря через внутреннюю сеть. С телефона открывается в браузере, устанавливать ничего не нужно.</div>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">09</span></span></div>
+ <div class="pg">9</div>
 </section>
 
-<!-- 10. Прототип -->
+<!-- 10 -->
 <section class="slide">
- <div class="kick">Прототип ко второму дню</div>
- <h2>Работает, <em>а не только на слайдах</em></h2>
+ <h2>Что будет в прототипе</h2>
  <div class="row" style="margin-top:56px;gap:44px">
-  <div class="card" style="flex:1.3;background:linear-gradient(160deg,#2a1d00,#121212 60%);border-color:#5a4100">
-   <div style="font-size:26px;font-weight:800;margin-bottom:12px" class="g">Делаем ко второму дню</div>
+  <div class="card hl" style="flex:1.3">
+   <div style="font-size:26px;font-weight:800;margin-bottom:12px" class="g">Ко второму дню</div>
    <ul class="l">
     <li>Три входа: админ, работник, гость</li>
     <li>Загрузка Excel с проверкой строк</li>
-    <li>Расселение по 7 правилам, баланс мест</li>
-    <li>Шахматка, ремонт, «почему здесь»</li>
-    <li>Список «не хватило» с причинами, выгрузка в Excel</li>
-    <li>Запись в зал с лимитом, отметка посещения</li>
+    <li>Расселение по семи правилам, подсчёт мест</li>
+    <li>Шахматка, ремонт, объяснение по каждой кровати</li>
+    <li>Список тех, кому не хватило места, с выгрузкой в Excel</li>
+    <li>Запись в зал с лимитом и отметка посещения</li>
     <li>Запуск одной командой, без интернета</li>
    </ul>
   </div>
   <div class="card" style="flex:1">
-   <div style="font-size:26px;font-weight:800;margin-bottom:12px;color:#ddd">Дальше</div>
+   <div style="font-size:26px;font-weight:800;margin-bottom:12px;color:#ddd">Потом</div>
    <ul class="l">
-    <li>Интеграция с 1С вместо Excel</li>
+    <li>Связь с 1С вместо Excel</li>
     <li>Прогноз нехватки на следующие заезды</li>
-    <li>Продление вахт по датам</li>
+    <li>Учёт продления вахт</li>
     <li>Кыргызский язык</li>
     <li>Приложение для Android</li>
    </ul>
-   <div style="margin-top:28px;font-size:22px;color:var(--mute);font-weight:600;line-height:1.45">Алгоритм расселения уже проверен на тестовых данных: ни одно правило не нарушено.</div>
   </div>
  </div>
- <div class="foot"><img src="data:image/png;base64,__LOGO__"><span>Алтын Үй · <span class="n">10</span></span></div>
+ <div class="pg">10</div>
 </section>
 
-<!-- 11. Финал -->
-<section class="slide" style="display:flex;flex-direction:column;justify-content:center">
- <svg class="sun" style="left:50%;transform:translateX(-50%);bottom:-900px" width="1300" height="1300" viewBox="0 0 200 200">
-  <defs>
-   <linearGradient id="sg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC93C"/><stop offset="1" stop-color="#F07D00"/></linearGradient>
-   <clipPath id="sc2"><circle cx="100" cy="100" r="92"/></clipPath>
-  </defs>
-  <circle cx="100" cy="100" r="92" fill="url(#sg2)"/>
-  <g clip-path="url(#sc2)" fill="none" stroke="#000" stroke-linecap="round">
-   <path d="M-10 60 C 30 40, 60 80, 100 60 S 170 40, 210 60" stroke-width="7"/>
-   <path d="M-10 84 C 30 64, 60 104, 100 84 S 170 64, 210 84" stroke-width="8"/>
-   <path d="M-10 108 C 30 88, 60 128, 100 108 S 170 88, 210 108" stroke-width="9"/>
-  </g>
- </svg>
- <div style="position:relative;text-align:center;margin-top:-300px">
-  <img src="data:image/png;base64,__LOGO__" style="height:110px">
-  <h2 style="margin:44px auto 0;font-size:64px;max-width:1500px;text-align:center">Загрузили список — <em>все расселены по правилам</em>, кому не хватило — видно с причиной</h2>
-  <p class="lead" style="margin-top:30px">Алтын Үй · Спасибо! Готовы к вопросам</p>
- </div>
+<!-- 11 -->
+<section class="slide" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+ <div class="team" style="font-size:40px">Builder Alliance</div>
+ <h2 style="margin-top:40px;font-size:96px">Спасибо</h2>
+ <p class="lead" style="margin-top:30px">Готовы ответить на вопросы</p>
 </section>
 
 <script>
 (function(){
-  function rooms(el,cls,n,fill,repair){
+  function rooms(el,code,cls,n,fill,repair){
     var h='';
     for(var i=1;i<=n;i++){
-      var id=(cls==='D'?'1':'2')+String(i).padStart(2,'0');
-      var rep=repair.indexOf(i)>=0;
-      var occ=fill(i);
-      var beds='';
-      for(var b=0;b<3;b++){beds+='<div class="bd"><i class="'+(occ[b*2]?'o':'')+'"></i><i class="'+(occ[b*2+1]?'o':'')+'"></i></div>';}
-      h+='<div class="rm '+(rep?'R':cls)+'"><div class="h"><span>'+id+'</span><span>'+(rep?'ремонт':(cls==='D'?'день':'ночь'))+'</span></div>'+(rep?'<div class="bd"><i></i><i></i></div><div class="bd"><i></i><i></i></div><div class="bd"><i></i><i></i></div>':beds)+'</div>';
+      var id=code+String(i).padStart(2,'0');
+      var rep=repair.indexOf(i)>=0, occ=fill(i), beds='';
+      for(var b=0;b<2;b++){beds+='<div class="bd"><i class="'+(!rep&&occ[b*2]?'o':'')+'"></i><i class="'+(!rep&&occ[b*2+1]?'o':'')+'"></i></div>';}
+      h+='<div class="rm '+(rep?'R':cls)+'"><div class="h"><span>'+id+'</span><span>'+(rep?'ремонт':'')+'</span></div>'+beds+'</div>';
     }
     document.getElementById(el).innerHTML=h;
   }
-  rooms('r1','D',12,function(i){return [1,1,1,1,1,1];},[3]);
-  rooms('r2','N',12,function(i){return i>9?[1,1,1,0,0,0]:(i==9?[1,1,1,1,1,0]:[1,1,1,1,1,1]);},[]);
+  rooms('r1','1','D',16,function(){return [1,1,1,1];},[3]);
+  rooms('r2','2','N',16,function(i){return i>14?[1,1,0,0]:(i==14?[1,1,1,0]:[1,1,1,1]);},[]);
 })();
 </script>
 </body>
